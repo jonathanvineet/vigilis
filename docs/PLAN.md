@@ -1,0 +1,38 @@
+# Plan: 18 → 29 Dec 2026
+
+Hard deadline **29 Dec 20:00 UTC**. Internal deadline **29 Dec 12:00 UTC**. Days below are calendar days (dates in UTC; IST = UTC+5:30).
+
+## Milestones and gates
+
+| Gate | When | Pass condition | If it fails |
+|---|---|---|---|
+| **G1 Feasibility** | End of Day 2 (19 Dec) | Guarded call on **testnet** with real user auth: one success tx, one violation tx that reverts, balances proven unchanged | Day 3 both swarm. If still failing by 20 Dec night: narrow to fixture-only targets and say so |
+| **G2 Interface freeze** | End of Day 2 | INTERFACES.md v0.1 merged, `deployments/testnet.json` exists | B keeps mocking; A prioritizes deploy script |
+| **G3 End-to-end** | End of Day 6 (23 Dec) | Demo app runs Unguarded vs Guarded on testnet via Freighter | Cut B8, A9 scope to 1/4/8 bounds only |
+| **G4 Feature freeze** | End of Day 8 (25 Dec) | No new features; only bugs, docs, video | – |
+| **G5 Submitted** | 29 Dec 12:00 UTC | BUIDL page live with repo, demo, video, hashes | – |
+
+## Day by day
+
+| Day | Date | Dev A (Chain) | Dev B (Product) | Sync output |
+|---|---|---|---|---|
+| 1 | Thu 18 Dec | A1, start A2 | B1, start B2 | Names filled in TEAM_SPLIT; repo skeleton |
+| 2 | Fri 19 Dec | A2 → **A3 gate**, A4 start | B2 vs local node / mocks | **G1, G2** |
+| 3 | Sat 20 Dec | A4 done, A5 | B2 done, B3 start, B5 | B can deploy + call from SDK |
+| 4 | Sun 21 Dec | A5, A6 | B3, B4, B5 | Auto-bounds catch vGOLD in skimming vault |
+| 5 | Mon 22 Dec | A7 Soroswap spike, A8 | B6, B7 start; B10 outreach post | Decision: Soroswap in or out |
+| 6 | Tue 23 Dec | A7/A8 finish, A9 start | B7 | **G3** end-to-end |
+| 7 | Wed 24 Dec | A9, bug fixes from dry run | B8, polish | **S3 dry run** of DEMO_SCRIPT |
+| 8 | Thu 25 Dec | Light day: THREAT_MODEL review, A11 only if all green | B9 hosting | **G4** feature freeze |
+| 9 | Fri 26 Dec | RESULTS.md draft, test gaps | Video storyboard, B10 quotes | – |
+| 10 | Sat 27 Dec | A10 final redeploy, hashes | B11 record video, BUIDL draft | All links in one place |
+| 11 | Sun 28 Dec | Clean-machine reproduction test | Edit video, README polish | S4 proofread |
+| 12 | Mon 29 Dec | **Submit by 12:00 UTC**, then only typo fixes | same | **G5** |
+
+## Daily sync (15 min, same time daily)
+1. Yesterday's done (task IDs) · 2. Today's IDs · 3. Blockers on the interface · 4. Anything that changes INTERFACES.md?
+
+Log it as a line at the bottom of this file:
+
+## Sync log
+- 18 Dec: plan created.
