@@ -1,0 +1,39 @@
+{
+  "ranAt": "2026-12-18T18:48:15.910Z",
+  "guard": "CBXQFTP47EWKFIYVITX5CVAYLQOTR6XX4W6X75YWYTYCR5WXOKO75IC3",
+  "rows": [
+    {
+      "scenario": "Swap within bounds",
+      "guarded": true,
+      "expected": "SUCCESS",
+      "result": {
+        "hash": "d2e4b0e30ae2abe46acfe7eb7c0531da2b05e1a7025c959d2026a322138f2787",
+        "status": "SUCCESS",
+        "ledger": 6319196
+      },
+      "note": "received 99.5015938 vEURC, bound ≥ 94.5265141"
+    },
+    {
+      "scenario": "Front-run, frontend min_out=0",
+      "guarded": true,
+      "expected": "FAILED, balances unchanged",
+      "result": {
+        "hash": "6a38e663f02443da295f874aa54e2885f540972500419f3736a689d73a0f573b",
+        "status": "FAILED",
+        "ledger": 6319201
+      },
+      "note": "balances unchanged: true; would have received 68.9264337 < 98.1147076; attacker tx 4222846867f42dfcba945a620a9bb20dc4d492cc00c099ae900cadf2f6bac28d"
+    },
+    {
+      "scenario": "Front-run, frontend min_out=0",
+      "guarded": false,
+      "expected": "SUCCESS with bad outcome",
+      "result": {
+        "hash": "35ef894a78f53aefc3e324cb74d0de9ea060b1c45ec8dc97ffb26063202ca5c2",
+        "status": "SUCCESS",
+        "ledger": 6319206
+      },
+      "note": "previewed 99.0071689, received 68.880639 vEURC; attacker tx fae6583ba568967ad52298c5af69ec6fb25a9073f36a405dd387d91ef59a349e"
+    }
+  ]
+}

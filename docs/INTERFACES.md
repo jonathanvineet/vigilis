@@ -2,7 +2,7 @@
 
 This file is the only thing A and B must agree on to work in parallel. **Change it only through a PR that both of you approve**, and post in chat when you do.
 
-Version: `v0.1` (frozen at end of Day 2 gate; changes after that need a reason in the PR).
+Version: `v0.1`, **frozen 19 Dec** after the G1 gate passed. Changes now need a reason in the PR.
 
 ---
 
@@ -52,6 +52,7 @@ Emitted on success only: topics `["vigilis", "ok"]`, data `{ user, target, func,
   "networkPassphrase": "Test SDF Network ; September 2015",
   "deployedAt": "2026-12-19T00:00:00Z",
   "guard": "C...",
+  "admin": "G...",
   "tokens": {
     "vUSDC": { "sac": "C...", "issuer": "G...", "decimals": 7 },
     "vEURC": { "sac": "C...", "issuer": "G...", "decimals": 7 },
@@ -64,7 +65,8 @@ Emitted on success only: topics `["vigilis", "ok"]`, data `{ user, target, func,
   },
   "integrations": {
     "soroswapRouter": "C... or null"
-  }
+  },
+  "demoAccounts": { "user": "G...", "attacker": "G..." }
 }
 ```
 Commit this file. It holds public IDs only, never secrets.
@@ -74,12 +76,14 @@ Contract bindings: A runs `stellar contract bindings typescript` for the guard i
 ## 5. Fixture ABIs (owner: A)
 
 ```rust
-// fixture_amm
-fn init(env, token_a: Address, token_b: Address)
+// fixture_amm (deployed with constructor args: --token_a vUSDC --token_b vEURC)
+fn __constructor(env, token_a: Address, token_b: Address)
 fn add_liquidity(env, from: Address, amount_a: i128, amount_b: i128)
 fn swap(env, user: Address, token_in: Address, amount_in: i128, min_out: i128) -> i128
 fn quote(env, token_in: Address, amount_in: i128) -> i128
 fn reserves(env) -> (i128, i128)
+fn tokens(env) -> (Address, Address)
+// errors: 1 UnknownToken, 2 NonPositiveAmount, 3 SlippageExceeded, 4 InsufficientLiquidity, 5 Overflow
 
 // skimming_vault
 fn init(env, deposit_token: Address, skim_token: Address, skim_amount: i128)

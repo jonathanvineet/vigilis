@@ -38,3 +38,4 @@ Log it as a line at the bottom of this file:
 - 18 Dec: plan created.
 - 18 Dec: A1 done — Rust 1.100.1 + wasm32v1-none, stellar-cli 30.1.0, soroban-sdk 30.1.0 workspace; `cargo test` + `stellar contract build` green; testnet identity `vigilis-deployer` funded.
 - 19 Dec: A2 done: guard contract (execute, allowlist, errors, `vigilis/ok` event), 25 unit tests with exact `mock_auths` trees, 0 clippy warnings, wasm 5.5 KB. Next: A3 testnet gate.
+- 19 Dec: **G1 PASSED** on testnet (scripts/gate.ts): guarded success, guarded on-chain revert after front-run with balances unchanged, unguarded baseline lost ~30%. G2: deployments/testnet.json written, INTERFACES v0.1 frozen. B can start against testnet now.

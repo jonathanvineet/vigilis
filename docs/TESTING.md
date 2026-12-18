@@ -34,7 +34,7 @@
 | T9 | `t9_target_failure_propagates` | ✅ |
 | T10 | n/a: SAC balances are non-negative i128, so `after - before` can't overflow. The checked subtraction stays as a defensive guard for future non-SAC sources | documented |
 | T11 | `t11_allow_token_requires_admin`, `t11_disallow_token_requires_admin` | ✅ |
-| T12 | Needs `fixture_amm` with its own `min_out` (A3) | todo |
+| T12 | `fixture_amm::test::quote_swap_and_slippage` (own min_out rejects) + testnet gate rows 2–3 (min_out=0 unguarded loses, guarded reverts) | ✅ |
 | extra | `lying_return_value_is_not_trusted` | ✅ |
 
 Notes:

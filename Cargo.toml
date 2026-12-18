@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["contracts/vigilis"]  # fixtures added in A3
+members = ["contracts/vigilis", "contracts/fixtures/*"]
 
 [workspace.package]
 version = "0.1.0"

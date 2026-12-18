@@ -1,0 +1,17 @@
+{
+  "name": "@vigilis/scripts",
+  "private": true,
+  "type": "module",
+  "description": "Dev A scripts: testnet gate, attacker, bench. Testnet keys come from the Stellar CLI keystore.",
+  "scripts": {
+    "gate": "tsx gate.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
