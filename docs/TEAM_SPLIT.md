@@ -8,7 +8,7 @@ Two people, split by layer, with a thin frozen interface between them (INTERFACE
 | Skills | Rust, Soroban auth, Stellar CLI | TypeScript, stellar-sdk, Freighter, Next.js, design |
 | Judging lever | Working product + code quality | Working product (visible) + market fit + innovation story |
 
-Assign names here: **A = ________**, **B = ________**
+Assign names here: **A = Jonathan**, **B = ________**
 
 ## Task list
 
@@ -18,7 +18,7 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 
 | ID | Task | Day | Depends | Done when |
 |---|---|---|---|---|
-| A1 | Toolchain + workspace: `Cargo.toml` workspace, `rust-toolchain.toml`, `stellar` CLI pinned, testnet identity funded via friendbot | 1 | – | `cargo build` + `stellar contract build` succeed |
+| A1 ✅ done 18 Dec | Toolchain + workspace: `Cargo.toml` workspace, `rust-toolchain.toml`, `stellar` CLI pinned, testnet identity funded via friendbot | 1 | – | `cargo build` + `stellar contract build` succeed |
 | A2 | Guard contract v0: types, `execute`, constructor, allowlist, errors | 1–2 | A1 | unit tests pass with real SAC test tokens (`register_stellar_asset_contract_v2`) |
 | A3 | **Auth spike / gate:** fixture AMM + guard on testnet; guarded swap succeeds with user signature only; forced violation reverts; prove balances unchanged by RPC read | 2 | A2 | Two tx hashes in RESULTS.md (success + revert) |
 | A4 | Deploy script writes `deployments/testnet.json`; issue vUSDC/vEURC/vGOLD + SACs; seed liquidity | 2–3 | A3 | B can run it from scratch |

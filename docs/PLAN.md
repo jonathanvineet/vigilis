@@ -36,3 +36,4 @@ Log it as a line at the bottom of this file:
 
 ## Sync log
 - 18 Dec: plan created.
+- 18 Dec: A1 done — Rust 1.100.1 + wasm32v1-none, stellar-cli 30.1.0, soroban-sdk 30.1.0 workspace; `cargo test` + `stellar contract build` green; testnet identity `vigilis-deployer` funded.

@@ -47,6 +47,17 @@ tests/integration/        Testnet end-to-end tests (real auth, no mock_all_auths
 docs/                     Planning, architecture, interfaces, threat model, handoff
 ```
 
+## Toolchain (pinned)
+
+| Tool | Version |
+|---|---|
+| Rust | 1.100.1 (`rust-toolchain.toml`, target `wasm32v1-none`) |
+| soroban-sdk | 30.1.0 |
+| Stellar CLI | 30.1.0 (`brew install stellar-cli`) |
+| Node / pnpm | ≥ 20 / any recent |
+
+Homebrew's `rustup` doesn't put `cargo` on your PATH. Run `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"` in your shell profile.
+
 ## Quick start (target state; each command is checked off in docs/PLAN.md once it works)
 
 ```bash
