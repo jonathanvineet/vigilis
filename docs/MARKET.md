@@ -1,15 +1,15 @@
 # Market and positioning
 
 ## One-liner for judges
-Phantom added runtime assertions on Solana (Lighthouse) and Stacks has protocol post-conditions. **Stellar has no target-agnostic, user-signed outcome guarantee.** Vigilis is that layer, delivered as a contract plus a five-line SDK for wallets.
+Phantom added runtime assertions on Solana (Lighthouse) and Stacks has protocol post-conditions. **Stellar has no target-agnostic, user-signed outcome guarantee.** VIGILIS is that layer, delivered as a contract plus a five-line SDK for wallets.
 
 ## Competitive landscape
 
-| Product | What it does | Vigilis vs it |
+| Product | What it does | VIGILIS vs it |
 |---|---|---|
 | Lighthouse / Phantom (Solana) | Wallet-inserted runtime assertions | Same idea, different chain. Proves the pattern gets adopted |
 | Stacks post-conditions | Protocol-native | Stronger integration; shows the value. Soroban has no native equivalent |
-| Safe guards (Ethereum) | Account-level pre/post hooks | Requires a smart account. Vigilis works with plain G-accounts |
+| Safe guards (Ethereum) | Account-level pre/post hooks | Requires a smart account. VIGILIS works with plain G-accounts |
 | Blockaid / SoroSentinel | Pre-sign simulation + threat detection | Complementary: they *warn*, we *enforce* |
 | Sanctifier (Stellar) | Static analysis + runtime guard wrapper | Its wrapper (main branch, inspected) checks fixed fixtures, not user-specified balance bounds on arbitrary calls |
 | Stellar Agent Guard | Smart-account spending policies | Limits *inputs* (spend); we bound *observed outcomes*, including received amounts |
@@ -18,7 +18,7 @@ Phantom added runtime assertions on Solana (Lighthouse) and Stacks has protocol 
 (The claims about each project describe what we inspected, not every version.)
 
 ## Buyers / users
-1. **Wallet security teams** (Freighter, xBull, Lobstr, Hana): default-on guarding for contract calls. They integrate the SDK.
+1. **Wallet security teams** (Varial, xBull, Lobstr, Hana): default-on guarding for contract calls. They integrate the SDK.
 2. **Aggregators / routers:** offer "guaranteed outcome" mode.
 3. **Treasury and payroll platforms:** bounded batch operations.
 4. **Agent / bot platforms:** hard on-chain loss limits for autonomous signers.

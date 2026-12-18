@@ -53,7 +53,7 @@ function readDeltas(
     )
       return data.deltas;
   }
-  throw new Error("Expected Vigilis success event was missing");
+  throw new Error("Expected VIGILIS success event was missing");
 }
 
 export class Vigilis {

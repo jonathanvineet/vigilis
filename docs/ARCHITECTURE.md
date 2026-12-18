@@ -6,10 +6,10 @@
 flowchart LR
   subgraph Browser
     APP[apps/demo Next.js] --> SDK[@vigilis/sdk]
-    APP --> FR[Freighter wallet]
+    APP --> FR[Varial wallet]
   end
   SDK -->|simulate / send| RPC[Stellar RPC testnet]
-  RPC --> G[Vigilis guard contract]
+  RPC --> G[VIGILIS guard contract]
   G -->|balance| SAC[(Allowlisted SACs: USDC*, EURC*, XLM)]
   G -->|invoke_contract| T[Any target: Soroswap router / fixture AMM / skimming vault]
   T -->|transfer from user| SAC
@@ -75,7 +75,7 @@ Algorithm:
           └─ vUSDC.transfer(user, pool, 100)                ← user.require_auth inside token
    ```
    A nested `require_auth` for `user` is satisfied because it sits inside the tree the user authorized.
-3. With source-account credentials, the user's **transaction signature** (Freighter `signTransaction`) covers the whole tree. If user ≠ source (relayer stretch), use `signAuthEntry`.
+3. With source-account credentials, the user's **transaction signature** (Varial `signTransaction`) covers the whole tree. If user ≠ source (relayer stretch), use `signAuthEntry`.
 4. The SDK also inspects the tree for auto-bounds (see INTERFACES.md §SDK).
 
 **Things to verify in the spike (T-A3):** does Soroswap's router `require_auth` on `to`/caller in a way that works with the guard as the invoker? Does the fixture's pool pull via `transfer(from=user)`? If the router requires that the *direct* caller be the user, the integration fails and we document that honestly, falling back to the fixture AMM.

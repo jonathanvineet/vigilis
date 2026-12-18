@@ -1,0 +1,32 @@
+{
+  "ranAt": "2026-12-18T20:22:47.939Z",
+  "vault": "CAVGGV2O6QYSBMZQNXXSZ6YLGX6VV7WHBRGHY5HFEMJ76M3MLKMZ4265",
+  "rows": [
+    {
+      "scenario": "Guarded deposit, preserve(vGOLD): simulation",
+      "guarded": true,
+      "result": null,
+      "note": "Error(Contract, #1001)"
+    },
+    {
+      "scenario": "Guarded deposit, preserve(vGOLD): forced on-chain",
+      "guarded": true,
+      "result": {
+        "hash": "f4a3b52d4f975e83e857ba115a46d86c25527be252e40b2f0d0ace9470abedc2",
+        "status": "FAILED",
+        "ledger": 6320341
+      },
+      "note": "balances unchanged: true"
+    },
+    {
+      "scenario": "Unguarded deposit",
+      "guarded": false,
+      "result": {
+        "hash": "d8d90a867b4018acdcedf9a4ab753cfc5954c9e4b8776543e95a2ab7dc9bff4d",
+        "status": "SUCCESS",
+        "ledger": 6320342
+      },
+      "note": "vGOLD lost: 10"
+    }
+  ]
+}

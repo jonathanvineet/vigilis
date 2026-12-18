@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy Vigilis + demo fixtures to Stellar testnet and write deployments/testnet.json.
+# Deploy VIGILIS + demo fixtures to Stellar testnet and write deployments/testnet.json.
 #
 # Creates (or reuses) four CLI identities, all TESTNET ONLY:
 #   vigilis-deployer  guard admin + liquidity provider
@@ -8,7 +8,8 @@
 #   vigilis-attacker  front-runner for the demo
 # Secrets stay in the Stellar CLI keystore (~/.config/stellar). Nothing secret is written here.
 #
-# Usage: ./scripts/deploy-testnet.sh            full deploy (new contract IDs)
+# Usage: ./scripts/deploy-testnet.sh              full deploy (NEW contract IDs; tell Dev B)
+#        ./scripts/deploy-testnet.sh --add-vault  deploy only skimming_vault into the existing deployment
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -25,6 +26,22 @@ UNIT=10000000 # 7 decimals
 
 log() { printf '\n\033[1;36m▸ %s\033[0m\n' "$*"; }
 inv() { stellar contract invoke --network "$NET" --quiet "$@"; }
+
+
+deploy_vault() { # usdc_sac gold_sac -> prints vault id
+  stellar contract deploy --wasm "$WASM_DIR/skimming_vault.wasm" --source-account vigilis-deployer \
+    --network "$NET" --alias vigilis-skimming-vault --quiet -- \
+    --deposit_token "$1" --skim_token "$2" --skim_amount "$(( 10 * UNIT ))"
+}
+
+if [ "${1:-}" = "--add-vault" ]; then
+  stellar contract build --quiet
+  WASM_DIR=target/wasm32v1-none/release
+  VAULT=$(deploy_vault "$(jq -r .tokens.vUSDC.sac "$OUT")" "$(jq -r .tokens.vGOLD.sac "$OUT")")
+  jq --arg v "$VAULT" '.fixtures.skimmingVault = $v' "$OUT" > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"
+  echo "skimming_vault (TEST FIXTURE) = $VAULT -> $OUT"
+  exit 0
+fi
 
 log "Identities"
 for id in vigilis-deployer vigilis-issuer vigilis-user vigilis-attacker; do
@@ -87,6 +104,10 @@ echo "  fixture_amm = $AMM"
 inv --id "$AMM" --source-account vigilis-deployer --send=yes -- add_liquidity \
   --from "$DEPLOYER" --amount_a "$(( 50000 * UNIT ))" --amount_b "$(( 50000 * UNIT ))" >/dev/null
 
+log "Deploy skimming_vault (TEST FIXTURE): deposit vUSDC, secretly skims 10 vGOLD"
+VAULT=$(deploy_vault "$SAC_vUSDC" "$SAC_vGOLD")
+echo "  skimming_vault = $VAULT"
+
 log "Write $OUT"
 mkdir -p deployments
 cat > "$OUT" <<EOF
@@ -105,7 +126,7 @@ cat > "$OUT" <<EOF
   },
   "fixtures": {
     "fixtureAmm": "$AMM",
-    "skimmingVault": null
+    "skimmingVault": "$VAULT"
   },
   "integrations": {
     "soroswapRouter": null

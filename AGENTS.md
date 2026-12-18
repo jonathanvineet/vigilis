@@ -1,6 +1,6 @@
 # AGENTS.md: rules for AI coding agents in this repo
 
-Project: **Vigilis**, user-signed balance postconditions for Soroban calls. Read `docs/HANDOFF.md` and `docs/INTERFACES.md` before writing code.
+Project: **VIGILIS**, user-signed balance postconditions for Soroban calls. Read `docs/HANDOFF.md` and `docs/INTERFACES.md` before writing code.
 
 ## Hard rules
 1. **Never use `mock_all_auths()`** in a test that asserts an auth or security property. Use `mock_auths` with the exact tree, or real signatures.

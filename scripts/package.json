@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Dev A scripts: testnet gate, attacker, bench. Testnet keys come from the Stellar CLI keystore.",
   "scripts": {
-    "gate": "tsx gate.ts"
+    "gate": "tsx gate.ts",
+    "vault": "tsx vault.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"

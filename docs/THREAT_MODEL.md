@@ -1,6 +1,6 @@
 # Threat model
 
-## What Vigilis guarantees
+## What VIGILIS guarantees
 
 For a transaction that calls `Vigilis.execute` and **succeeds**: for every signed bound `i`, the net change in `balance(subject_i)` on allowlisted SAC `token_i`, measured inside that transaction before and after the target call, satisfied `min_i ≤ Δ ≤ max_i`. If it didn't, the transaction failed and all contract state changes rolled back. Network fees and the source account's sequence number are still consumed.
 

@@ -87,7 +87,7 @@ function TestnetAccountPanel({ session }: { session: WalletSession }) {
       <div className="panel-heading">
         <div>
           <h2 id="account-heading">Testnet account</h2>
-          <p>Balances and trustlines for the Vigilis demo assets.</p>
+          <p>Balances and trustlines for the VIGILIS demo assets.</p>
         </div>
         <button
           className="secondary-button"
@@ -179,7 +179,7 @@ function TestnetAccountPanel({ session }: { session: WalletSession }) {
                 <h3>
                   <span className="status-dot" /> Demo trustlines ready
                 </h3>
-                <p>Your wallet can receive the Vigilis test assets.</p>
+                <p>Your wallet can receive the VIGILIS test assets.</p>
               </div>
             </div>
           )}
@@ -222,7 +222,7 @@ export default function Home() {
           <span className="brand-mark" aria-hidden="true">
             V
           </span>
-          <span>Vigilis</span>
+          <span>VIGILIS</span>
         </div>
         <span className="network-label">
           <span className="status-dot" /> Stellar Testnet
@@ -234,7 +234,7 @@ export default function Home() {
           <h1>{session ? "Your wallet" : "Connect your wallet"}</h1>
           <p>
             Use Varial to authorize your Stellar transactions and enforce your
-            outcome guarantees with Vigilis.
+            outcome guarantees with VIGILIS.
           </p>
         </div>
         <section className="wallet-panel" aria-labelledby="wallet-heading">
@@ -348,7 +348,7 @@ export default function Home() {
           <TestnetAccountPanel key={session.address} session={session} />
         )}
         <footer className="workspace-footer">
-          Vigilis uses your wallet to request transaction signatures on Stellar
+          VIGILIS uses your wallet to request transaction signatures on Stellar
           Testnet.
         </footer>
       </div>

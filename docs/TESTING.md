@@ -49,7 +49,7 @@ Notes:
 - Error decoder: every code in INTERFACES.md §2.
 
 ## Integration (testnet): `tests/integration/`
-Script runs T1, T2, T4, T12 against deployed contracts with real Freighter-equivalent keypair signing. It writes hashes to `RESULTS.md`.
+Script runs T1, T2, T4, T12 against deployed contracts with real Varial-equivalent keypair signing. It writes hashes to `RESULTS.md`.
 
 ## Benchmarks (A9): `scripts/bench.ts`
 For each scenario: unguarded call vs guarded with 1, 2, 4, 8 bounds. Record from simulation and the final tx meta:

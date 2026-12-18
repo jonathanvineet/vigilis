@@ -86,7 +86,7 @@ export function guardedCall(p: {
   );
 }
 
-async function build(source: string, op: xdr.Operation): Promise<Transaction> {
+export async function build(source: string, op: xdr.Operation): Promise<Transaction> {
   const account = await server.getAccount(source);
   return new TransactionBuilder(account, {
     fee: BASE_FEE,

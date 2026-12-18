@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vigilis",
+  title: "VIGILIS",
   description: "User-signed outcome guarantees on Stellar.",
 };
 
