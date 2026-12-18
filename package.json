@@ -7,8 +7,8 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "lint": "eslint packages/sdk/src packages/sdk/test apps/demo/app",
-    "format": "prettier --write packages/sdk/src packages/sdk/test apps/demo/app",
+    "lint": "eslint packages/sdk/src packages/sdk/test apps/demo/app apps/demo/lib apps/demo/test",
+    "format": "prettier --write packages/sdk/src packages/sdk/test apps/demo/app apps/demo/lib apps/demo/test",
     "dev": "pnpm --filter @vigilis/sdk build && pnpm --filter demo dev",
     "demo": "pnpm dev"
   },

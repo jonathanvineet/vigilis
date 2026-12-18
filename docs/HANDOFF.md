@@ -45,14 +45,14 @@ Wrap any Soroban call in user-signed balance bounds that the chain checks after 
 
 **Your first 3 hours**
 1. pnpm workspace: `packages/sdk` (TS, tsup, Vitest), `apps/demo` (Next.js App Router, Tailwind). GitHub Actions: `cargo test`, `pnpm -r test`, `pnpm -r build`.
-2. Install `@stellar/stellar-sdk` and `@stellar/freighter-api`.
+2. Install `@stellar/stellar-sdk` and `@stellar/varial-sdk` (Varial, formerly Freighter).
 3. Implement amount conversion + `Bound` → `ScVal` (`nativeToScVal` with `{type: {...}}` map for struct, `i128` typed) and unit-test it.
 
 **Key APIs**
 - `rpc.Server(rpcUrl).simulateTransaction(tx)` → `result.auth` (array of `SorobanAuthorizationEntry`) → walk `rootInvocation().subInvocations()` recursively
 - `rpc.assembleTransaction(tx, sim)` → sign → `sendTransaction` → poll `getTransaction(hash)`
 - Error decode: failed tx `resultMetaXdr` / diagnostic events → `ScError` contract code
-- Freighter: `isConnected`, `requestAccess`, `signTransaction(xdr, { networkPassphrase })`
+- Varial: `isConnected`, `isAllowed`, `requestAccess`, `getAddress`, `getNetwork`, `disconnect`, `signTransaction(xdr, { address, networkPassphrase })`
 
 **Auto-bounds algorithm**
 For each node in the auth tree: if `contract ∈ deployments.tokens[*].sac` and `fn ∈ {transfer, burn, approve, transfer_from}` and `args[0] == user` → record the token and amount. Any recorded token without a bound whose `subject == user` → `missingBounds`.
@@ -60,7 +60,7 @@ For each node in the auth tree: if `contract ∈ deployments.tokens[*].sac` and 
 **Design**
 Serious security product: dark neutral UI, one accent colour, monospace for hashes and amounts. Plain copy. The signing view is the hero. It must render bounds **from the args being signed**, not from app state.
 
-**Faucet route** (`/api/faucet`): server holds the *testnet* issuer secret in env (never committed). It sends vUSDC/vGOLD to a new address once the user has added trustlines (prompt Freighter to sign the changeTrust tx).
+**Faucet route** (`/api/faucet`): server holds the *testnet* issuer secret in env (never committed). It sends vUSDC/vGOLD to a new address once the user has added trustlines (prompt Varial to sign the changeTrust tx).
 
 **You hand A:** bug reports on the ABI as GitHub issues tagged `interface`, plus the attacker-console API contract (`POST /api/attack {scenario}`) that A's `attacker.ts` implements.
 

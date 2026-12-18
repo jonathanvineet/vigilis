@@ -1,1 +1,450 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --surface: #111c27;
+  --background: #0b141e;
+  --line: #283846;
+  --muted: #9aadb9;
+  --text: #eef4f6;
+  --accent: #8fe6d5;
+  --warning: #f0c17f;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a.primary-button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+a {
+  color: inherit;
+}
+.app-shell {
+  min-height: 100vh;
+}
+.app-header {
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 max(24px, calc((100vw - 1040px) / 2));
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 35px;
+  background: var(--accent);
+  color: #0b2a31;
+  font-weight: 800;
+  font-size: 21px;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  padding-bottom: 5px;
+}
+.network-label,
+.connection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.workspace {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 24px 32px;
+}
+.page-intro {
+  margin-bottom: 30px;
+}
+.page-intro h1 {
+  font-size: clamp(32px, 6vw, 47px);
+  line-height: 1.12;
+  font-weight: 590;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+.page-intro p {
+  max-width: 580px;
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.wallet-panel,
+.account-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+}
+.account-panel {
+  margin-top: 20px;
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.panel-heading h2 {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.panel-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.wallet-heading {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.wallet-symbol {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #435664;
+  display: grid;
+  place-items: center;
+  background: #1c2c39;
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 25px;
+  font-weight: 700;
+}
+.wallet-symbol span {
+  transform: scaleX(0.9);
+}
+.connection-pill {
+  border: 1px solid var(--line);
+  padding: 7px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.connection-pill.connected,
+.asset-ready {
+  color: var(--accent);
+}
+.connection-pill.mismatch,
+.warning-text {
+  color: var(--warning);
+}
+.connection-pill.mismatch .status-dot {
+  background: var(--warning);
+}
+.connect-area {
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.connect-area > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.primary-button,
+.secondary-button,
+.text-button {
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 8px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.primary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent);
+  color: #102e31;
+  border: 1px solid var(--accent);
+  padding: 12px 20px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.primary-button:not(:disabled):hover {
+  background: #bcf4e9;
+  border-color: #bcf4e9;
+}
+.secondary-button {
+  color: var(--text);
+  border: 1px solid #40515f;
+  padding: 9px 15px;
+  background: transparent;
+}
+.secondary-button:not(:disabled):hover {
+  background: #1c2e3a;
+  border-color: #63808f;
+}
+.text-button {
+  color: var(--accent);
+  padding: 5px 8px;
+  background: #203742;
+  white-space: nowrap;
+}
+.text-button:hover {
+  background: #2d4955;
+}
+.address-block {
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 8px;
+  background: var(--background);
+  border: 1px solid var(--line);
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.address-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.address-row code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  min-width: 0;
+}
+.wallet-network {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 14px;
+  gap: 10px;
+}
+.wallet-network .field-label {
+  margin: 0;
+}
+.disconnect-button {
+  margin-top: 4px;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 7px;
+  margin-top: 14px;
+  border: 1px solid;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.notice.error {
+  color: #ffbbb5;
+  border-color: #734848;
+  background: #32242a;
+}
+.notice.warning {
+  color: var(--warning);
+  border-color: #6d5536;
+  background: #2c2927;
+  margin: 0 0 14px;
+}
+.notice.success {
+  color: var(--accent);
+  border-color: #335952;
+  background: #18312f;
+}
+.notice a,
+.account-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.balance-table {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.balance-header,
+.balance-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(76px, 0.8fr) minmax(70px, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.balance-header {
+  color: var(--muted);
+  font-size: 12px;
+}
+.balance-header > :last-child,
+.balance-row > :last-child {
+  text-align: right;
+}
+.asset-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+.asset-icon {
+  width: 27px;
+  height: 27px;
+  background: #223a4a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #c0dce6;
+  font-size: 11px;
+}
+.balance-value {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.setup-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 24px;
+  border-left: 2px solid #537e86;
+  padding: 3px 0 3px 14px;
+}
+.setup-prompt h3 {
+  font-size: 15px;
+  font-weight: 650;
+}
+.setup-prompt p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 5px;
+}
+.setup-prompt button {
+  flex-shrink: 0;
+}
+.setup-prompt.ready {
+  border-color: var(--accent);
+}
+.setup-prompt h3 .status-dot {
+  margin-right: 6px;
+}
+.account-link {
+  font-size: 13px;
+  display: inline-block;
+  margin-top: 23px;
+}
+.muted {
+  color: var(--muted);
+}
+.status-message {
+  margin-top: 20px;
+  font-size: 14px;
+}
+.workspace-footer {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 22px 0;
+}
+
+@media (max-width: 520px) {
+  .app-header {
+    min-height: 65px;
+    padding: 0 18px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .workspace {
+    padding: 40px 16px 24px;
+  }
+  .wallet-panel,
+  .account-panel {
+    padding: 20px;
+  }
+  .page-intro h1 {
+    letter-spacing: -1.3px;
+  }
+  .panel-heading {
+    align-items: flex-start;
+  }
+  .wallet-symbol {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .wallet-heading {
+    gap: 10px;
+  }
+  .connection-pill {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+  .setup-prompt {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .connect-area > .primary-button {
+    width: 100%;
+  }
+  .balance-header,
+  .balance-row {
+    font-size: 12px;
+  }
+  .asset-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
