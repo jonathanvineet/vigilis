@@ -1,0 +1,22 @@
+{
+  "name": "vigilis",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint packages/sdk/src packages/sdk/test apps/demo/app",
+    "format": "prettier --write packages/sdk/src packages/sdk/test apps/demo/app",
+    "dev": "pnpm --filter @vigilis/sdk build && pnpm --filter demo dev",
+    "demo": "pnpm dev"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^15.5.0",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.50.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.6.0"
+  }
+}

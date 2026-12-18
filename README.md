@@ -64,7 +64,10 @@ Homebrew's `rustup` doesn't put `cargo` on your PATH. Run `export PATH="/opt/hom
 cp .env.example .env            # STELLAR_RPC_URL, STELLAR_NETWORK_PASSPHRASE, deployer identity name
 cargo test                      # contract unit + adversarial tests
 ./scripts/deploy-testnet.sh     # builds wasm, deploys guard + fixtures, writes deployments/testnet.json
-npm ci && npm run demo          # SDK build + Next.js demo on http://localhost:3000
+pnpm install                   # install the JavaScript workspace
+pnpm test                      # SDK unit tests
+pnpm build                     # SDK + Next.js production build
+pnpm dev                       # SDK build + Next.js demo on http://localhost:3000
 ```
 
 ## Docs

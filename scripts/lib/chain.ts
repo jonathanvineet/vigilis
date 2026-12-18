@@ -132,7 +132,7 @@ export interface Sent {
 export async function send(tx: Transaction): Promise<Sent> {
   const res = await server.sendTransaction(tx);
   if (res.status === "ERROR") {
-    throw new Error(`send rejected: ${res.errorResult?.result().switch().name ?? "unknown"}`);
+    throw new Error(`send rejected: ${res.errorResult?.result.type ?? "unknown"}`);
   }
   for (let i = 0; i < 60; i++) {
     const got = await server.getTransaction(res.hash);
