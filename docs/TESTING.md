@@ -20,6 +20,27 @@
 | T11 | Admin functions without admin auth | Auth failure |
 | T12 | Baseline: fixture AMM's own `min_out` stops plain slippage; the same tx with `min_out=0` succeeds badly unguarded and reverts guarded | Demonstrates the "dApp-independent" claim |
 
+### Status (19 Dec, A2): 25 tests passing, `cargo test -p vigilis`
+
+| ID | Test fn(s) | Status |
+|---|---|---|
+| T1 | `t1_valid_swap_commits`, `exact_delta_bound`, `bound_on_other_subject` | ✅ |
+| T2 | `t2_output_below_bound_reverts_and_rolls_back`, `t2b_unguarded_baseline_accepts_bad_outcome` | ✅ |
+| T3/T4 | `t4_third_token_drain_reverts` | ✅ |
+| T5 | `t5_tampered_{bounds,args,expiry,target}_rejected` (each with untampered control), `nested_transfer_needs_signed_subtree` | ✅ |
+| T6 | `t6_expired_rejected`, `t6_expiry_inclusive` | ✅ |
+| T7 | `t7_{empty,too_many,duplicate,invalid_range}`, `t7_max_bounds_allowed` | ✅ |
+| T8 | `t8_token_not_allowed`, `t8_disallow_token` | ✅ |
+| T9 | `t9_target_failure_propagates` | ✅ |
+| T10 | n/a: SAC balances are non-negative i128, so `after - before` can't overflow. The checked subtraction stays as a defensive guard for future non-SAC sources | documented |
+| T11 | `t11_allow_token_requires_admin`, `t11_disallow_token_requires_admin` | ✅ |
+| T12 | Needs `fixture_amm` with its own `min_out` (A3) | todo |
+| extra | `lying_return_value_is_not_trusted` | ✅ |
+
+Notes:
+- The target in unit tests is the inline `FixtureTarget` (test-only, configurable payout rate, deposit that skims a 2nd token, lying return value, failing call).
+- Auth failures that escape the top frame show up as `Error(Context, InvalidAction)`. That's why each tamper test also runs the untampered call as a control.
+
 ## SDK tests (B2–B4): Vitest
 - Amount conversion (decimals, negative, max i128, rejects floats).
 - Bound → ScVal encoding round-trip against generated bindings.

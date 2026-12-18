@@ -19,7 +19,7 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 | ID | Task | Day | Depends | Done when |
 |---|---|---|---|---|
 | A1 ✅ done 18 Dec | Toolchain + workspace: `Cargo.toml` workspace, `rust-toolchain.toml`, `stellar` CLI pinned, testnet identity funded via friendbot | 1 | – | `cargo build` + `stellar contract build` succeed |
-| A2 | Guard contract v0: types, `execute`, constructor, allowlist, errors | 1–2 | A1 | unit tests pass with real SAC test tokens (`register_stellar_asset_contract_v2`) |
+| A2 ✅ done 19 Dec | Guard contract v0: types, `execute`, constructor, allowlist, errors | 1–2 | A1 | unit tests pass with real SAC test tokens (`register_stellar_asset_contract_v2`) |
 | A3 | **Auth spike / gate:** fixture AMM + guard on testnet; guarded swap succeeds with user signature only; forced violation reverts; prove balances unchanged by RPC read | 2 | A2 | Two tx hashes in RESULTS.md (success + revert) |
 | A4 | Deploy script writes `deployments/testnet.json`; issue vUSDC/vEURC/vGOLD + SACs; seed liquidity | 2–3 | A3 | B can run it from scratch |
 | A5 | Adversarial unit tests (TESTING.md T1–T12), auth tests **without** `mock_all_auths` using `env.set_auths` / signed entries | 3–4 | A2 | `cargo test` green; coverage list in TESTING.md ticked |
