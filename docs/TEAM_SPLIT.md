@@ -24,7 +24,7 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 | A4 ✅ done 19 Dec | Deploy script writes `deployments/testnet.json`; issue vUSDC/vEURC/vGOLD + SACs; seed liquidity | 2–3 | A3 | B can run it from scratch |
 | A5 ✅ done 19 Dec (in A2) | Adversarial unit tests (TESTING.md T1–T12), auth tests **without** `mock_all_auths` using `env.set_auths` / signed entries | 3–4 | A2 | `cargo test` green; coverage list in TESTING.md ticked |
 | A6 ✅ done 19 Dec | `skimming_vault` fixture (third-token drain) + tests | 4 | A2 | Guarded deposit with `preserve(vGOLD)` reverts |
-| A7 | **Soroswap testnet spike:** find router ID + pairs, try guarded `swap_exact_tokens_for_tokens` | 4–5 | A4 | Either tx hash of guarded Soroswap swap, or written explanation why not + fallback |
+| A7 ✅ done 19 Dec | **Soroswap testnet spike:** find router ID + pairs, try guarded `swap_exact_tokens_for_tokens` | 4–5 | A4 | Either tx hash of guarded Soroswap swap, or written explanation why not + fallback |
 | A8 | `attacker.ts` (front-run on fixture AMM; toggle) callable from demo API route | 5 | A4 | B's attacker console button works |
 | A9 | `bench.ts`: resource fee / CPU instr / footprint for unguarded vs guarded, 1..8 bounds | 6–7 | A4 | Table in RESULTS.md with raw outputs |
 | A10 | Final redeploy, freeze IDs, fill RESULTS.md hashes | 10 | all | Submission links verified |

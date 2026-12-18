@@ -11,7 +11,7 @@
 | 1:30 | Same scenario, **Guarded**. Signing view shows "spend ≤ 100 vUSDC · receive ≥ 95 vEURC · lose no vGOLD" | Tx fails: "Bound #2 violated: vEURC +60, required ≥ +95". Ledger diff: **no balance changed** except the fee. |
 | 2:30 | **Scenario 2: hidden drain.** dApp "deposit" into skimming vault. SDK blocks build: *"This call moves vGOLD from your account. Add a bound."* | "VIGILIS reads the authorization tree and won't let you sign without covering every token that can leave." |
 | 3:15 | Add `preserve(vGOLD)` → run → revert. Remove the guard → run → 10 vGOLD gone | Contrast the two runs. |
-| 3:45 | **Scenario 3: real protocol.** Guarded Soroswap testnet swap succeeds (or, if A7 failed, show the fixture and say why honestly) | "Works with any contract, no adapter, and no change to the target contract." |
+| 3:45 | **Scenario 3: real protocol.** Guarded Soroswap testnet swap succeeds, then the same swap reverts after a front-run through Soroswap (both verified 19 Dec, see RESULTS.md A7) | "Works with any contract, no adapter, and no change to the target contract." |
 | 4:15 | RESULTS.md: hashes, bench table (cost per bound) | "Here's what it costs, measured." |
 | 4:40 | SDK snippet (5 lines) + agent example | "Wallets add it in five lines. Bots and AI agents get a hard ceiling on what they can lose." |
 

@@ -1,0 +1,25 @@
+{
+  "ranAt": "2026-12-18T21:14:57.094Z",
+  "router": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+  "pair": "CBWKL7IHAEZDTEVYF4EDRZYBGGJDA252V6SSPWQCTBUJE3Y6UFHUKRXX",
+  "rows": [
+    {
+      "scenario": "Guarded Soroswap swap within bounds",
+      "result": {
+        "hash": "a76297a39bb1eb8e14b43225e5c5bdf19f486f3c16d4ea0554c3bedaeb7a1489",
+        "status": "SUCCESS",
+        "ledger": 6320963
+      },
+      "note": "-50 vUSDC, +49.6027303 vEURC (bound ≥ 47.1225937)"
+    },
+    {
+      "scenario": "Guarded Soroswap swap after front-run",
+      "result": {
+        "hash": "8eaa7f5fe1da7d99ec4ab7545c8f7ba137f6e05b8cdf91d90f8c6d6424854924",
+        "status": "FAILED",
+        "ledger": 6320966
+      },
+      "note": "unchanged: true; on-chain error contract 1001; would get 29.180614 < 48.6212201; attacker tx 30c8d5780a473f53643fd944e20b20de1053350c77ff63204d48f7e354de0716"
+    }
+  ]
+}

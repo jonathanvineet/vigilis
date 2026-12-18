@@ -11,7 +11,8 @@ Everything here must link to a testnet transaction or a committed bench output. 
 | vEURC SAC (test asset) | `CAGQRT3Y43UUFKOT53OCBA676IY6AACWBMMAHPCWGUD646ICYUUXDA4O` |
 | vGOLD SAC (test asset) | `CB34DYG5KOLIX2M4LOMZC4MRUKEXIYMB7SXOOULD4U5JKDIYZQV664L2` |
 | skimming_vault (TEST FIXTURE) | [`CAVGGV2O6Q…`](https://stellar.expert/explorer/testnet/contract/CAVGGV2O6QYSBMZQNXXSZ6YLGX6VV7WHBRGHY5HFEMJ76M3MLKMZ4265) `CAVGGV2O6QYSBMZQNXXSZ6YLGX6VV7WHBRGHY5HFEMJ76M3MLKMZ4265` |
-| Soroswap router (3rd party) | not yet (A7) |
+| Soroswap router (3rd party, unmodified) | `CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD` (from soroswap/core `public/testnet.contracts.json`) |
+| Soroswap pair vUSDC/vEURC (our liquidity) | `CBWKL7IHAEZDTEVYF4EDRZYBGGJDA252V6SSPWQCTBUJE3Y6UFHUKRXX`, created via router `add_liquidity` [`54bc5a7ca3f0…`](https://stellar.expert/explorer/testnet/tx/54bc5a7ca3f0206f964c1256b18e88a3efa6697b72f3d4a2e34efe20233fba83) |
 
 ## G1 feasibility gate: `pnpm --dir scripts gate` (2026-12-18T18:48Z)
 
@@ -39,10 +40,16 @@ SDK auto-bounds check: `findAutoBounds` over the recorded simulations (`packages
 
 Raw output: `deployments/vault-results.json`.
 
-## Pending scenarios
-| Scenario | Guarded? | Outcome | Tx hash |
+## A7 real protocol: Soroswap router, `pnpm --dir scripts soroswap` (2026-12-18T21:14Z)
+
+Soroswap's deployed router is called **as is**. The guard is the direct caller and the user is the only signer: one signature covers `guard.execute → router.swap_exact_tokens_for_tokens → vUSDC.transfer(user → pair)`. The frontend passes `amount_out_min = 0`.
+
+| # | Scenario | Outcome | Tx |
 |---|---|---|---|
-| Soroswap swap (A7) | yes | | |
+| 1 | Guarded swap 50 vUSDC, bound: receive ≥ 95% of `router_get_amounts_out` | **SUCCESS**: −50 vUSDC, +49.6027303 vEURC | [`a76297a39bb1…`](https://stellar.expert/explorer/testnet/tx/a76297a39bb1eb8e14b43225e5c5bdf19f486f3c16d4ea0554c3bedaeb7a1489) |
+| 2 | Same, user tolerates 1%; attacker swaps 3,000 vUSDC through Soroswap ([`30c8d5780a47…`](https://stellar.expert/explorer/testnet/tx/30c8d5780a473f53643fd944e20b20de1053350c77ff63204d48f7e354de0716)) after the user signed | **FAILED on-chain**, events `error: {contract: 1001}`, balances unchanged (would have received 29.18 < 48.62) | [`8eaa7f5fe1da…`](https://stellar.expert/explorer/testnet/tx/8eaa7f5fe1da7d99ec4ab7545c8f7ba137f6e05b8cdf91d90f8c6d6424854924) |
+
+Raw output: `deployments/soroswap-results.json`.
 
 ## Cost (from scripts/bench.ts)
 | Call | Bounds | Resource fee (stroops) | CPU instr | Read/write entries |

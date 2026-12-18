@@ -64,12 +64,17 @@ Emitted on success only: topics `["vigilis", "ok"]`, data `{ user, target, func,
     "skimmingVault": "C..."
   },
   "integrations": {
-    "soroswapRouter": "C... or null"
+    "soroswapRouter": "C... or null",
+    "soroswapFactory": "C...",
+    "soroswapPairUsdcEurc": "C..."
   },
   "demoAccounts": { "user": "G...", "attacker": "G..." }
 }
 ```
 Commit this file. It holds public IDs only, never secrets.
+
+Soroswap router calls used by the demo (third-party, unmodified):
+`swap_exact_tokens_for_tokens(amount_in: i128, amount_out_min: i128, path: Vec<Address>, to: Address, deadline: u64) -> Vec<i128>` (deadline is a **unix timestamp in seconds**, not a ledger), and `router_get_amounts_out(amount_in, path) -> Vec<i128>` for quotes.
 
 Contract bindings: A runs `stellar contract bindings typescript` for the guard into `packages/sdk/src/generated/` whenever the ABI changes. B never hand-edits generated code.
 
