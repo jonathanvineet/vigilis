@@ -8,6 +8,10 @@ Run `pnpm dev` from the repository root, then open `http://localhost:3000` in a 
 
 The demo reads the active wallet and network and retrieves balances from Stellar Testnet Horizon. Trustline creation uses the exact asset issuers in `deployments/testnet.json`.
 
+### Guarded transaction review
+
+Choose Soroswap, the AMM test fixture or the skimming vault test fixture. Set the maximum spend, minimum receive (for swaps), and optional vGOLD protection, then select **Review transaction**. The review shows the actual assembled transaction's decoded bounds, source-account authorization tree, expiry, transaction hash and simulated deltas. Missing bounds block assembly and signing. Once reviewed, **Sign and submit with Varial** submits that same transaction and displays the ledger result. An unauthenticated read-only preview uses the public testnet demo account and cannot submit a transaction.
+
 `lib/varial.ts` exposes `createVarialSigner(address)`, a signing callback compatible with the SDK's guarded and unguarded calls. It checks the wallet's active account and network, requests an explicit wallet signature, verifies the returned transaction and signature, and rechecks the wallet before returning signed XDR.
 
 ```ts

@@ -311,6 +311,17 @@ export class GuardedCall {
     return (await this.prepare(true)).plan;
   }
 
+  /** Assemble the same simulation shown in the signing review. Missing bounds block assembly. */
+  async review() {
+    const { tx, sim, plan } = await this.prepare(false);
+    return {
+      plan,
+      transaction: plan.missingBounds.length
+        ? null
+        : rpc.assembleTransaction(tx, sim).build(),
+    };
+  }
+
   private async buildPrepared() {
     const { tx, sim, plan, bounds } = await this.prepare(false);
     if (plan.missingBounds.length)

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import GuardedSigning from "./guarded-signing";
+import deployments from "../../../deployments/testnet.json";
 import { useVarialWallet } from "../lib/use-varial-wallet";
 import { errorMessage, isTestnet, type WalletSession } from "../lib/varial";
 import {
@@ -271,10 +273,16 @@ function TestnetAccountPanel({ session }: { session: WalletSession }) {
 }
 
 export default function Home() {
+  const [balanceRevision, setBalanceRevision] = useState(0);
+  const [preview, setPreview] = useState(false);
   const { wallet, busy, error, connect, disconnect, refresh } =
     useVarialWallet();
   const session = wallet.status === "connected" ? wallet.session : null;
   const ready = session !== null && isTestnet(session);
+  const readOnly = !ready || preview;
+  const signingAddress = readOnly
+    ? deployments.demoAccounts.user
+    : session.address;
 
   return (
     <main className="app-shell">
@@ -405,8 +413,20 @@ export default function Home() {
           )}
         </section>
 
+        <GuardedSigning
+          key={`${signingAddress}:${readOnly}`}
+          address={signingAddress}
+          readOnly={readOnly}
+          onTogglePreview={
+            ready ? () => setPreview((value) => !value) : undefined
+          }
+          onSettled={() => setBalanceRevision((revision) => revision + 1)}
+        />
         {ready && (
-          <TestnetAccountPanel key={session.address} session={session} />
+          <TestnetAccountPanel
+            key={`${session.address}:${balanceRevision}`}
+            session={session}
+          />
         )}
         <footer className="workspace-footer">
           VIGILIS uses your wallet to request transaction signatures on Stellar

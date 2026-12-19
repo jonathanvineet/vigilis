@@ -269,6 +269,9 @@ describe("guarded transaction preparation", () => {
       },
     ]);
     const sign = vi.fn();
+    const review = await call.review();
+    expect(review.transaction).toBeNull();
+    expect(review.plan.missingBounds).toEqual(plan.missingBounds);
     await expect(call.send({ sign })).rejects.toBeInstanceOf(MissingBoundError);
     expect(sign).not.toHaveBeenCalled();
   });

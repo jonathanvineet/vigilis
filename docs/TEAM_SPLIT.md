@@ -39,7 +39,7 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 | B3 | SDK simulate + **auth-tree parser + auto-bounds + MissingBoundError** | 3–4 | B2, A3 | Test with recorded simulation fixtures (save real RPC JSON into `packages/sdk/test/fixtures/`) |
 | B4 | Error decoder (`1000+i` → bound, codes table, target failure) | 4 | B2 | Unit tests for each code |
 | B5 🟡 implemented; issuer configuration pending | Demo: Varial connect, testnet XLM activation, trustlines and vUSDC/vGOLD claim faucet | 3–4 | A4 | New wallet can get funds in < 1 min |
-| B6 | Demo: **Signing view** (bounds rendered from signed args, not from dApp state) + auth tree visual | 5 | B3 | – |
+| B6 🟡 implemented; live wallet signing pending | Demo: **Signing view** (bounds decoded from the unsigned transaction) + auth tree visual | 5 | B3 | – |
 | B7 | Demo: Scenario runner — Unguarded vs Guarded side-by-side, attacker console, ledger diff, stellar.expert links | 5–6 | A8, B6 | Full demo flow works on testnet |
 | B8 | Agent example script `scripts/agent-example.ts` (bot trades with hard bounds) | 7 | B2 | Runs from CLI |
 | B9 | Host demo (Vercel) + README quick start verified on a clean machine | 8 | B7 | Live link works in incognito |
