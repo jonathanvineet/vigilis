@@ -1,4 +1,4 @@
-# Vigilis demo
+# VIGILIS demo
 
 Run `pnpm dev` from the repository root, then open `http://localhost:3000` in a browser with the [Varial extension](https://varialwallet.com/) installed. Varial was previously called Freighter.
 

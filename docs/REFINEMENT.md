@@ -1,11 +1,11 @@
-# Refinement: AfterGuard → Vigilis
+# Refinement: AfterGuard → VIGILIS
 
 The original proposal (AfterGuard_README.md) is careful and honest about security. It was written for an open-ended schedule, though, and some of its scope fights the 11 days we actually have and the way this hackathon is judged. These are the changes and the reasons for each.
 
 ## 1. The core claim gets sharper: "the dApp doesn't pick your safety limits"
 
 **Before:** "Postconditions for transactions", which reads as generic slippage++. Judges will ask "Soroswap already has min-out?"
-**After:** Protocol safety parameters (`amount_out_min`, `to`, deadlines) are set **by the frontend**. Vigilis bounds are set **by the user or wallet** and enforced on-chain no matter what the frontend encoded. The headline demo is a *compromised dApp frontend*, not a plain slippage case.
+**After:** Protocol safety parameters (`amount_out_min`, `to`, deadlines) are set **by the frontend**. VIGILIS bounds are set **by the user or wallet** and enforced on-chain no matter what the frontend encoded. The headline demo is a *compromised dApp frontend*, not a plain slippage case.
 **Why:** this differentiates us from Soroswap min-out in one sentence and maps directly onto real incidents (frontend and supply-chain hijacks are a known attack class in DeFi).
 
 ## 2. Drop the target allowlist; trust only token balances
@@ -45,8 +45,8 @@ Events from a reverted tx are discarded, so the guard panics with **contract err
 
 ## 7. Added market angle: guardrails for agents
 
-AI agents and trading bots increasingly sign transactions for users. Vigilis gives them a hard, on-chain outcome ceiling ("this agent may never leave me with less than X"). It's the same contract with a different buyer. We pitch it and show it as one CLI example (`scripts/agent-example.ts`); it isn't a separate product.
+AI agents and trading bots increasingly sign transactions for users. VIGILIS gives them a hard, on-chain outcome ceiling ("this agent may never leave me with less than X"). It's the same contract with a different buyer. We pitch it and show it as one CLI example (`scripts/agent-example.ts`); it isn't a separate product.
 
 ## 8. Rename
 
-AfterGuard → **Vigilis** (Latin *vigil*, "watchful"), the lookout that stays awake while you sign.
+AfterGuard → **VIGILIS** (Latin *vigil*, "watchful"), the lookout that stays awake while you sign.

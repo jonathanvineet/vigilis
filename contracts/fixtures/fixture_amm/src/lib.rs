@@ -1,11 +1,11 @@
 #![no_std]
 //! TEST FIXTURE: a minimal constant-product pool (x * y = k, 0.3% fee) used to
-//! demonstrate Vigilis. It is NOT a real protocol and must never be presented
+//! demonstrate VIGILIS. It is NOT a real protocol and must never be presented
 //! as one. Anyone can swap, so an "attacker" account can move the price
 //! between a user's simulation and inclusion.
 //!
 //! The pool has its own `min_out` check, as real AMMs do. The demo shows that
-//! a frontend passing `min_out = 0` disables it, while Vigilis bounds still hold.
+//! a frontend passing `min_out = 0` disables it, while VIGILIS bounds still hold.
 
 use soroban_sdk::{contract, contracterror, contractimpl, contracttype, panic_with_error, token, Address, Env};
 

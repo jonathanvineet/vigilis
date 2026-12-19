@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "TEST FIXTURE: minimal constant-product pool for the Vigilis demo. Not a real protocol."
+description = "TEST FIXTURE: minimal constant-product pool for the VIGILIS demo. Not a real protocol."
 
 [lib]
 crate-type = ["cdylib", "rlib"]

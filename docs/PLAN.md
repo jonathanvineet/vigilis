@@ -8,7 +8,7 @@ Hard deadline **29 Dec 20:00 UTC**. Internal deadline **29 Dec 12:00 UTC**. Days
 |---|---|---|---|
 | **G1 Feasibility** | End of Day 2 (19 Dec) | Guarded call on **testnet** with real user auth: one success tx, one violation tx that reverts, balances proven unchanged | Day 3 both swarm. If still failing by 20 Dec night: narrow to fixture-only targets and say so |
 | **G2 Interface freeze** | End of Day 2 | INTERFACES.md v0.1 merged, `deployments/testnet.json` exists | B keeps mocking; A prioritizes deploy script |
-| **G3 End-to-end** | End of Day 6 (23 Dec) | Demo app runs Unguarded vs Guarded on testnet via Freighter | Cut B8, A9 scope to 1/4/8 bounds only |
+| **G3 End-to-end** | End of Day 6 (23 Dec) | Demo app runs Unguarded vs Guarded on testnet via Varial | Cut B8, A9 scope to 1/4/8 bounds only |
 | **G4 Feature freeze** | End of Day 8 (25 Dec) | No new features; only bugs, docs, video | – |
 | **G5 Submitted** | 29 Dec 12:00 UTC | BUIDL page live with repo, demo, video, hashes | – |
 
@@ -39,3 +39,5 @@ Log it as a line at the bottom of this file:
 - 18 Dec: A1 done — Rust 1.100.1 + wasm32v1-none, stellar-cli 30.1.0, soroban-sdk 30.1.0 workspace; `cargo test` + `stellar contract build` green; testnet identity `vigilis-deployer` funded.
 - 19 Dec: A2 done: guard contract (execute, allowlist, errors, `vigilis/ok` event), 25 unit tests with exact `mock_auths` trees, 0 clippy warnings, wasm 5.5 KB. Next: A3 testnet gate.
 - 19 Dec: **G1 PASSED** on testnet (scripts/gate.ts): guarded success, guarded on-chain revert after front-run with balances unchanged, unguarded baseline lost ~30%. G2: deployments/testnet.json written, INTERFACES v0.1 frozen. B can start against testnet now.
+- 19 Dec: A6 done: skimming_vault deployed (added via `deploy-testnet.sh --add-vault`, existing IDs unchanged). Guarded preserve(vGOLD) is rejected at simulation and also FAILS when forced on-chain (event `contract: 1001`). Unguarded loses 10 vGOLD. Recorded 3 simulation fixtures for SDK auto-bounds. Gate revert also confirmed on-chain as 1001. Renamed the brand to VIGILIS in prose/UI (code identifiers unchanged). Next: A7 Soroswap spike.
+- 19 Dec: A7 done in well under the timebox: Soroswap testnet router (unmodified) works behind the guard. Created a vUSDC/vEURC Soroswap pair with our liquidity. Guarded swap succeeds; front-run through Soroswap reverts on-chain with 1001. IDs added to deployments.integrations. Ahead of plan by ~3 days on the chain side.

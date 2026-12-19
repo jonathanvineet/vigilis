@@ -1,6 +1,6 @@
 # Handoff: start here
 
-You're one of two builders on **Vigilis** for Stellar Hacks: Full Orbit. Submission closes **29 Dec 2026, 20:00 UTC**. We submit at **12:00 UTC**.
+You're one of two builders on **VIGILIS** for Stellar Hacks: Full Orbit. Submission closes **29 Dec 2026, 20:00 UTC**. We submit at **12:00 UTC**.
 
 ## Read in this order (20 min)
 1. `README.md`: what it is

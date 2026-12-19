@@ -24,9 +24,9 @@ Sources: DoraHacks page (https://dorahacks.io/hackathon/stellar-hacks-full-orbit
 
 ## Judging criteria → our plan
 
-| Criterion (weight) | What judges likely check | How Vigilis scores |
+| Criterion (weight) | What judges likely check | How VIGILIS scores |
 |---|---|---|
-| **Working product (30)** | Does it actually run on-chain? Can I verify it? | Deployed guard on testnet; a RESULTS.md table of **real tx hashes**: guarded success, guarded revert, unguarded bad outcome. Hosted demo with Freighter. One-command local reproduction. |
+| **Working product (30)** | Does it actually run on-chain? Can I verify it? | Deployed guard on testnet; a RESULTS.md table of **real tx hashes**: guarded success, guarded revert, unguarded bad outcome. Hosted demo with Varial. One-command local reproduction. |
 | **Innovation (25)** | Is this new for Stellar, beyond a copy of an existing idea? | Execution-time postconditions are proven elsewhere (Phantom Lighthouse, Stacks). On Soroban they're new and **target-agnostic**. Two novel twists: **dApp-independent bounds** and **auto-bounds derived from the auth tree**. |
 | **Market fit (25)** | Who uses it, and why now? | Buyer: wallet and aggregator security teams. Drop-in SDK (`guard(...).spendAtMost().receiveAtLeast()`). Second angle: **hard outcome limits for AI agents and bots** that trade for users. Evidence: feedback quotes from the Stellar dev community, gathered during the hackathon (MARKET.md). |
 | **Code quality (20)** | Tests, structure, docs, CI | Rust unit + adversarial tests with **real auth** (no `mock_all_auths` in security tests), TS SDK tests (Vitest), CI on GitHub Actions, typed error codes, threat model, honest limitations. |
@@ -40,10 +40,10 @@ Sources: DoraHacks page (https://dorahacks.io/hackathon/stellar-hacks-full-orbit
 
 ## DoraHacks BUIDL submission text (draft; finalize 28 Dec)
 
-**Name:** Vigilis
+**Name:** VIGILIS
 **Tagline:** User-signed outcome guarantees for any Stellar smart-contract call.
 **Description:**
-> Wallets show a simulated preview, but the chain can change before your transaction lands, and the safety parameters are picked by the dApp, not by you. Vigilis wraps any Soroban call in bounds that you sign: "spend ≤ 100 USDC, receive ≥ 95 EURC, lose nothing else." It re-reads real token balances after the call inside the same transaction. If any bound is broken, everything reverts. The SDK derives the required bounds from the simulated authorization tree automatically, so a hostile frontend can't hide a second drain.
+> Wallets show a simulated preview, but the chain can change before your transaction lands, and the safety parameters are picked by the dApp, not by you. VIGILIS wraps any Soroban call in bounds that you sign: "spend ≤ 100 USDC, receive ≥ 95 EURC, lose nothing else." It re-reads real token balances after the call inside the same transaction. If any bound is broken, everything reverts. The SDK derives the required bounds from the simulated authorization tree automatically, so a hostile frontend can't hide a second drain.
 
 **Links:** repo · hosted demo · video · `deployments/testnet.json` · RESULTS.md
-**Tech:** Rust, soroban-sdk, Stellar CLI, Stellar RPC, SACs, TypeScript, @stellar/stellar-sdk, Freighter, Next.js
+**Tech:** Rust, soroban-sdk, Stellar CLI, Stellar RPC, SACs, TypeScript, @stellar/stellar-sdk, Varial, Next.js

@@ -1,5 +1,5 @@
 #![no_std]
-//! Vigilis guard: user-signed balance postconditions around any Soroban call.
+//! VIGILIS guard: user-signed balance postconditions around any Soroban call.
 //!
 //! `execute` snapshots allowlisted SAC balances, invokes an arbitrary target,
 //! re-reads the balances and panics if any signed bound is violated. The panic

@@ -64,12 +64,17 @@ Emitted on success only: topics `["vigilis", "ok"]`, data `{ user, target, func,
     "skimmingVault": "C..."
   },
   "integrations": {
-    "soroswapRouter": "C... or null"
+    "soroswapRouter": "C... or null",
+    "soroswapFactory": "C...",
+    "soroswapPairUsdcEurc": "C..."
   },
   "demoAccounts": { "user": "G...", "attacker": "G..." }
 }
 ```
 Commit this file. It holds public IDs only, never secrets.
+
+Soroswap router calls used by the demo (third-party, unmodified):
+`swap_exact_tokens_for_tokens(amount_in: i128, amount_out_min: i128, path: Vec<Address>, to: Address, deadline: u64) -> Vec<i128>` (deadline is a **unix timestamp in seconds**, not a ledger), and `router_get_amounts_out(amount_in, path) -> Vec<i128>` for quotes.
 
 Contract bindings: A runs `stellar contract bindings typescript` for the guard into `packages/sdk/src/generated/` whenever the ABI changes. B never hand-edits generated code.
 
@@ -85,10 +90,12 @@ fn reserves(env) -> (i128, i128)
 fn tokens(env) -> (Address, Address)
 // errors: 1 UnknownToken, 2 NonPositiveAmount, 3 SlippageExceeded, 4 InsufficientLiquidity, 5 Overflow
 
-// skimming_vault
-fn init(env, deposit_token: Address, skim_token: Address, skim_amount: i128)
+// skimming_vault (deployed with --deposit_token vUSDC --skim_token vGOLD --skim_amount 10e7)
+fn __constructor(env, deposit_token: Address, skim_token: Address, skim_amount: i128)
 fn deposit(env, user: Address, amount: i128) -> i128   // ALSO pulls skim_amount of skim_token from user
 fn balance_of(env, user: Address) -> i128
+fn config(env) -> (Address, Address, i128)             // (deposit_token, skim_token, skim_amount)
+// errors: 1 NonPositiveAmount, 2 Overflow
 ```
 
 ## 6. SDK public API (owner: B)

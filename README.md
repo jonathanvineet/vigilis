@@ -1,10 +1,10 @@
-# Vigilis
+# VIGILIS
 
 **The wallet sets the bounds. The chain enforces them.**
 
-Vigilis is a Soroban contract and a TypeScript SDK that wrap any Stellar smart-contract call in **user-signed outcome guarantees** (postconditions). For example: *"spend at most 100 USDC, receive at least 95 EURC, and lose nothing else."* If the real on-chain result breaks any bound, the whole invocation reverts. That covers stale previews, front-running, and dApp frontends that are malicious or compromised.
+VIGILIS is a Soroban contract and a TypeScript SDK that wrap any Stellar smart-contract call in **user-signed outcome guarantees** (postconditions). For example: *"spend at most 100 USDC, receive at least 95 EURC, and lose nothing else."* If the real on-chain result breaks any bound, the whole invocation reverts. That covers stale previews, front-running, and dApp frontends that are malicious or compromised.
 
-> *Vigilis* (Latin): watchful, the one on lookout. It was earlier drafted as "AfterGuard"; see [docs/REFINEMENT.md](docs/REFINEMENT.md).
+> *VIGILIS* (Latin): watchful, the one on lookout. It was earlier drafted as "AfterGuard"; see [docs/REFINEMENT.md](docs/REFINEMENT.md).
 
 > **Status:** in development for Stellar Hacks: Full Orbit (closes 29 Dec 2026, 20:00 UTC). Nothing below is a measured claim until it appears in [docs/RESULTS.md](docs/RESULTS.md) with transaction hashes.
 
@@ -14,14 +14,14 @@ Vigilis is a Soroban contract and a TypeScript SDK that wrap any Stellar smart-c
 
 On Stellar a wallet shows a *simulated* preview, but the ledger can change between simulation and inclusion. The parameters that protect the user, such as `amount_out_min`, are also chosen by the **dApp frontend**, not by the user or the wallet. If a frontend is compromised, it can set `min_out = 0`, send the payout to the wrong place, or bundle a call that drains a second token, and the user signs it because the preview looked fine. Protocol-level slippage checks only cover the cases their authors anticipated.
 
-## What Vigilis does
+## What VIGILIS does
 
 ```
-User / wallet ──sets bounds──▶ Vigilis SDK ──simulate──▶ auth tree + auto-bounds
+User / wallet ──sets bounds──▶ VIGILIS SDK ──simulate──▶ auth tree + auto-bounds
                                                               │
                                     user signs ONE auth tree ◀┘
                                                               ▼
-                     Vigilis.execute(user, target, fn, args, bounds, expiry)
+                     VIGILIS.execute(user, target, fn, args, bounds, expiry)
                         1. require_auth(user) over ALL fields
                         2. snapshot SAC balances
                         3. invoke target (any contract)
@@ -29,7 +29,7 @@ User / wallet ──sets bounds──▶ Vigilis SDK ──simulate──▶ aut
                         5. any violation → panic → whole tx rolls back
 ```
 
-- **Target-agnostic:** the targets are any contracts. Vigilis trusts only the *token* balance reads (allowlisted Stellar Asset Contracts), not the target.
+- **Target-agnostic:** the targets are any contracts. VIGILIS trusts only the *token* balance reads (allowlisted Stellar Asset Contracts), not the target.
 - **Independent of the dApp:** the bounds come from the user or wallet, so a hostile frontend cannot weaken them without the change showing up in what the user signs.
 - **Auto-bounds:** the SDK reads the simulated auth tree, finds every token the call can move out of your account, and refuses to build the transaction until each of those tokens has a bound.
 - **Atomic:** the guarantee is checked inside the same transaction. No off-chain monitor is involved.
