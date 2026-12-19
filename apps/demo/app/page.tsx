@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import { useVarialWallet } from "../lib/use-varial-wallet";
 import { errorMessage, isTestnet, type WalletSession } from "../lib/varial";
 import {
+  claimDemoTokens,
+  FAUCET_GRANTS,
+  getFaucetAvailability,
+  type FaucetClaim,
+} from "../lib/faucet";
+import {
   addDemoTrustlines,
   fundTestnetAccount,
   loadTestnetAccount,
@@ -43,11 +49,13 @@ function WalletAddress({ address }: { address: string }) {
 
 function TestnetAccountPanel({ session }: { session: WalletSession }) {
   const [account, setAccount] = useState<TestnetAccount | null>(null);
-  const [busy, setBusy] = useState<"loading" | "funding" | "trustlines" | null>(
-    "loading",
-  );
+  const [busy, setBusy] = useState<
+    "loading" | "funding" | "trustlines" | "claiming" | null
+  >("loading");
   const [error, setError] = useState<string | null>(null);
   const [hash, setHash] = useState<string | null>(null);
+  const [faucetAvailable, setFaucetAvailable] = useState<boolean | null>(null);
+  const [claim, setClaim] = useState<FaucetClaim | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -61,12 +69,21 @@ function TestnetAccountPanel({ session }: { session: WalletSession }) {
       .finally(() => {
         if (active) setBusy(null);
       });
+    getFaucetAvailability()
+      .then((available) => {
+        if (active) setFaucetAvailable(available);
+      })
+      .catch(() => {
+        if (active) setFaucetAvailable(false);
+      });
     return () => {
       active = false;
     };
   }, [session.address]);
 
-  async function run(action: "loading" | "funding" | "trustlines") {
+  async function run(
+    action: "loading" | "funding" | "trustlines" | "claiming",
+  ) {
     if (busy) return;
     setBusy(action);
     setError(null);
@@ -74,6 +91,10 @@ function TestnetAccountPanel({ session }: { session: WalletSession }) {
       if (action === "funding") await fundTestnetAccount(session.address);
       if (action === "trustlines")
         setHash(await addDemoTrustlines(session.address));
+      if (action === "claiming")
+        setClaim(await claimDemoTokens(session.address));
+      if (action === "loading")
+        setFaucetAvailable(await getFaucetAvailability());
       setAccount(await loadTestnetAccount(session.address));
     } catch (cause) {
       setError(errorMessage(cause));
@@ -174,13 +195,53 @@ function TestnetAccountPanel({ session }: { session: WalletSession }) {
               </button>
             </div>
           ) : (
-            <div className="setup-prompt ready">
+            <div className="setup-prompt ready" id="faucet">
               <div>
                 <h3>
                   <span className="status-dot" /> Demo trustlines ready
                 </h3>
-                <p>Your wallet can receive the Vigilis test assets.</p>
+                <p>
+                  Claim {FAUCET_GRANTS.vUSDC} vUSDC and {FAUCET_GRANTS.vGOLD}{" "}
+                  vGOLD once per testnet account.
+                </p>
+                {faucetAvailable === false && (
+                  <p className="warning-text">
+                    The issuer-funded faucet is awaiting configuration.
+                  </p>
+                )}
+                {claim && (
+                  <p className="asset-ready" role="status">
+                    {claim.status === "claimed"
+                      ? "Test tokens sent."
+                      : "This account has already claimed its test tokens."}
+                    {claim.status === "claimed" && (
+                      <>
+                        {" "}
+                        <a
+                          href={`${explorer}/tx/${claim.hash}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          View transaction
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
               </div>
+              <button
+                className="primary-button"
+                disabled={
+                  busy !== null || faucetAvailable !== true || claim !== null
+                }
+                onClick={() => run("claiming")}
+              >
+                {busy === "claiming"
+                  ? "Claiming…"
+                  : claim
+                    ? "Claimed"
+                    : "Claim test tokens"}
+              </button>
             </div>
           )}
           {hash && (

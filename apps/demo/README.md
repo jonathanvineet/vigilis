@@ -14,6 +14,10 @@ The demo reads the active wallet and network and retrieves balances from Stellar
 const result = await guarded.send({ sign: createVarialSigner(address) });
 ```
 
-The issuer-funded vUSDC/vGOLD faucet route is a separate remaining task. Testnet XLM activation and demo trustline preparation are available now.
+### Test token faucet
+
+Open `/faucet`, connect Varial on Testnet, activate the account and add the demo trustlines. Claim the preset grant of 1,000 vUSDC and 50 vGOLD once per account.
+
+To enable claims, configure `FAUCET_ISSUER_SECRET` in `apps/demo/.env.local` with the testnet secret matching the vUSDC/vGOLD issuer in `deployments/testnet.json` and restart Next.js. The secret stays on the server. The faucet adds an account-data claim marker on the issuer in the same transaction as both payments, so repeated claims cannot issue duplicate grants. Each marker requires an additional Stellar testnet account reserve from the issuer.
 
 Run `pnpm --filter demo test` for wallet lifecycle, signature verification and trustline preparation tests. These tests mock wallet and Horizon responses and use locally generated test keys.
