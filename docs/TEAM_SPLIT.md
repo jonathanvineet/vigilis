@@ -40,7 +40,7 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 | B4 | Error decoder (`1000+i` → bound, codes table, target failure) | 4 | B2 | Unit tests for each code |
 | B5 🟡 implemented; issuer configuration pending | Demo: Varial connect, testnet XLM activation, trustlines and vUSDC/vGOLD claim faucet | 3–4 | A4 | New wallet can get funds in < 1 min |
 | B6 🟡 implemented; live wallet signing pending | Demo: **Signing view** (bounds decoded from the unsigned transaction) + auth tree visual | 5 | B3 | – |
-| B7 | Demo: Scenario runner — Unguarded vs Guarded side-by-side, attacker console, ledger diff, stellar.expert links | 5–6 | A8, B6 | Full demo flow works on testnet |
+| B7 🟡 implemented; fixture operator key pending | Demo: Scenario runner — Unguarded vs Guarded side-by-side, attacker console, ledger diff, stellar.expert links | 5–6 | A8, B6 | Read-only lane verified; wallet-signed lane is wired; optional fixture operator action needs `ATTACKER_SECRET` |
 | B8 | Agent example script `scripts/agent-example.ts` (bot trades with hard bounds) | 7 | B2 | Runs from CLI |
 | B9 | Host demo (Vercel) + README quick start verified on a clean machine | 8 | B7 | Live link works in incognito |
 | B10 | Outreach: post in Stellar dev Discord / X asking wallet & dApp devs for feedback; collect 2–3 quotes into MARKET.md | 3–9 | B7 screenshots | Quotes with permission, or honest "no responses" |

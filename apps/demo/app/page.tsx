@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import GuardedSigning from "./guarded-signing";
+import ScenarioComparison from "./scenario-comparison";
 import deployments from "../../../deployments/testnet.json";
 import { useVarialWallet } from "../lib/use-varial-wallet";
 import { errorMessage, isTestnet, type WalletSession } from "../lib/varial";
@@ -422,6 +423,7 @@ export default function Home() {
           }
           onSettled={() => setBalanceRevision((revision) => revision + 1)}
         />
+        <ScenarioComparison address={signingAddress} readOnly={readOnly} />
         {ready && (
           <TestnetAccountPanel
             key={`${session.address}:${balanceRevision}`}

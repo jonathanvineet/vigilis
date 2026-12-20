@@ -24,6 +24,7 @@ export interface GuardDraft {
   amount: string;
   minimum: string;
   goldProtection: boolean;
+  compromised?: boolean;
 }
 
 export const scenarios = [
@@ -83,24 +84,25 @@ export function boundLabel(bound: Bound) {
   return `${token} change: ${formatUnits(bound.min, bound.token, true)} to ${formatUnits(bound.max, bound.token, true)}`;
 }
 
-export function buildGuardedCall(
-  client: Vigilis,
-  user: string,
-  draft: GuardDraft,
-) {
+export function buildTargetCall(user: string, draft: GuardDraft) {
   const amount = parseAmount(draft.amount, deployments.tokens.vUSDC.decimals);
   if (amount <= 0n) throw new Error("Enter a positive vUSDC amount.");
   const scenario = scenarios.find((entry) => entry.id === draft.scenario);
   if (!scenario?.target) throw new Error("This target is not deployed.");
   const usdc = deployments.tokens.vUSDC.sac;
   const eurc = deployments.tokens.vEURC.sac;
+  const minOut =
+    draft.scenario === "vault" || draft.compromised !== false
+      ? 0n
+      : parseAmount(draft.minimum, deployments.tokens.vEURC.decimals);
+  if (minOut < 0n) throw new Error("Minimum output must be non-negative.");
   const call =
     draft.scenario === "soroswap"
       ? {
           func: "swap_exact_tokens_for_tokens",
           args: [
             amount,
-            0n,
+            minOut,
             xdr.ScVal.scvVec([
               new Address(usdc).toScVal(),
               new Address(eurc).toScVal(),
@@ -112,10 +114,18 @@ export function buildGuardedCall(
           ],
         }
       : draft.scenario === "fixture"
-        ? { func: "swap", args: [user, usdc, amount, 0n] }
+        ? { func: "swap", args: [user, usdc, amount, minOut] }
         : { func: "deposit", args: [user, amount] };
+  return { user, target: scenario.target, ...call };
+}
+
+export function buildGuardedCall(
+  client: Vigilis,
+  user: string,
+  draft: GuardDraft,
+) {
   const guarded = client
-    .guard({ user, target: scenario.target, ...call })
+    .guard(buildTargetCall(user, draft))
     .spendAtMost("vUSDC", draft.amount)
     .expiresIn(60);
   if (draft.scenario !== "vault")
