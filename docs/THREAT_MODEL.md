@@ -19,7 +19,7 @@ That is the whole claim. Everything else below is a limitation.
 | 7 | Target asks for extra authorization | Host only allows what's in the signed tree. The SDK shows the tree | User can still sign a bad tree. The UI must render it clearly |
 | 8 | Reentrancy into the guard | Guard is stateless and keeps no per-call storage; reentry is just another independently authorized call | – |
 | 9 | Allowance / debt / position changes | **Not covered** (balance-only MVP) | Documented as a limitation and future work |
-| 10 | Replay / stale intent | Host nonce + `expires_ledger` | – |
+| 10 | Replay / stale intent | Host nonce + `expires_ledger` | Replay of a signed auth entry FAILED on-chain (`auth: existing_value`), RESULTS A11a |
 | 11 | User bypasses the guard (signs a normal tx) | Not protected. Protection only applies on the guarded path | Wallet integration has to make guarding the default |
 | 12 | Resource exhaustion | `MAX_BOUNDS=8`, simulation sets footprint | Too large a call fails safely; availability isn't guaranteed |
 | 13 | Subject ≠ user (bounds on someone else's balance) | Allowed on purpose (e.g. assert pool reserves) | Nothing extra is authorized for that subject; it's read only |

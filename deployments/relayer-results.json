@@ -1,0 +1,37 @@
+{
+  "ranAt": "2026-12-21T16:35:34.971Z",
+  "guard": "CBXQFTP47EWKFIYVITX5CVAYLQOTR6XX4W6X75YWYTYCR5WXOKO75IC3",
+  "relayer": "GDQ6JNYC7IPLJTPY3BO5EA4LYWNJZT37HIYCEOVI6FPD3PFOHZWNMGMQ",
+  "rows": [
+    {
+      "scenario": "Relayed guarded swap (user signs auth entry only)",
+      "expected": "SUCCESS, relayer pays fee",
+      "result": {
+        "hash": "4b9c4995eacdbc4a259ee6fc7a9b3bb94a680749273785f91f444495f3030daa",
+        "status": "SUCCESS",
+        "ledger": 6369451
+      },
+      "note": "user vEURC +9.8420289, bound ≥ 9.3499274; user XLM unchanged: true"
+    },
+    {
+      "scenario": "Relayer loosens bounds after user signed",
+      "expected": "FAILED on-chain",
+      "result": {
+        "hash": "741ba29be926b211bec829232af7604156a5bdb45343e34a3a9d271743bf686a",
+        "status": "FAILED",
+        "ledger": 6369453
+      },
+      "note": "simulation: Error(Auth, InvalidAction); user balances unchanged: true"
+    },
+    {
+      "scenario": "Relayer replays the user's signed entry",
+      "expected": "FAILED on-chain (nonce already used)",
+      "result": {
+        "hash": "342e15d159cf917f793661f998d9365ef9bc8f468f5cb6fa3739b22f77806b49",
+        "status": "FAILED",
+        "ledger": 6369455
+      },
+      "note": "simulation: Error(Auth, ExistingValue); user balances unchanged: true"
+    }
+  ]
+}

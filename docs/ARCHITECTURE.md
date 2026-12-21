@@ -75,7 +75,7 @@ Algorithm:
           └─ vUSDC.transfer(user, pool, 100)                ← user.require_auth inside token
    ```
    A nested `require_auth` for `user` is satisfied because it sits inside the tree the user authorized.
-3. With source-account credentials, the user's **transaction signature** (Varial `signTransaction`) covers the whole tree. If user ≠ source (relayer stretch), use `signAuthEntry`.
+3. With source-account credentials, the user's **transaction signature** (Varial `signTransaction`) covers the whole tree. If user ≠ source (relayer), the user signs only the auth entry (`signAuthEntry`). Verified 21 Dec (RESULTS A11a): the relayer pays the fee and cannot change the bounds or replay the entry.
 4. The SDK also inspects the tree for auto-bounds (see INTERFACES.md §SDK).
 
 **Verified 19 Dec (A3/A7):** nested `require_auth` works with the guard as invoker, for both the fixture AMM and Soroswap's unmodified router (see RESULTS.md). Original question: does Soroswap's router `require_auth` on `to`/caller in a way that works with the guard as the invoker? Does the fixture's pool pull via `transfer(from=user)`? If the router requires that the *direct* caller be the user, the integration fails and we document that honestly, falling back to the fixture AMM.

@@ -51,6 +51,18 @@ Soroswap's deployed router is called **as is**. The guard is the direct caller a
 
 Raw output: `deployments/soroswap-results.json`.
 
+## A11a: relayed calls (scripts/relayer.ts)
+
+Run 21 Dec on testnet against the fixture AMM (TEST FIXTURE). The user signs **only their Soroban auth entry** (what Varial's `signAuthEntry` does), using `authorizeEntry` with an address credential. A different account (`vigilis-deployer` as relayer) builds the tx, signs it as the source and pays the fee. Swap: 10 vUSDC.
+
+| # | Scenario | Result | Tx |
+|---|---|---|---|
+| 1 | Relayed guarded swap | **SUCCESS**: user −10 vUSDC, +9.8420289 vEURC (bound ≥ 9.3499274); **user's XLM unchanged** (the relayer paid the fee) | [`4b9c4995eacd…`](https://stellar.expert/explorer/testnet/tx/4b9c4995eacdbc4a259ee6fc7a9b3bb94a680749273785f91f444495f3030daa) |
+| 2 | Relayer loosens the vEURC bound to 0 and reuses the user's signed entry | **FAILED on-chain**, events `error: {auth: invalid_action}`; user balances unchanged | [`741ba29be926…`](https://stellar.expert/explorer/testnet/tx/741ba29be926b211bec829232af7604156a5bdb45343e34a3a9d271743bf686a) |
+| 3 | Relayer replays the user's already-used signed entry in a new tx | **FAILED on-chain**, events `error: {auth: existing_value}` (nonce already consumed); user balances unchanged | [`342e15d159cf…`](https://stellar.expert/explorer/testnet/tx/342e15d159cf917f793661f998d9365ef9bc8f468f5cb6fa3739b22f77806b49) |
+
+Failed txs 2 and 3 were sent with the resources from tx 1's simulation, because simulation itself rejects them (`Error(Auth, InvalidAction)` / `Error(Auth, ExistingValue)`). Raw output: `deployments/relayer-results.json`.
+
 ## Cost (from scripts/bench.ts)
 
 Measured 21 Dec on testnet, swap of 10 vUSDC, every row a SUCCESS tx signed by the demo user. "Fee charged" is what the network actually took (stroops; 1 XLM = 10,000,000 stroops), read from the tx result. Resource fee, CPU and footprint come from `simulateTransaction` for the same tx. Bounds 1–2 are the real ones (spend vUSDC, receive vEURC). Bounds 3–8 are wide-open ranges on other allowlisted (token, subject) pairs, so the guard reads and checks them without changing the outcome.
