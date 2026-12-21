@@ -52,9 +52,25 @@ Soroswap's deployed router is called **as is**. The guard is the direct caller a
 Raw output: `deployments/soroswap-results.json`.
 
 ## Cost (from scripts/bench.ts)
-| Call | Bounds | Resource fee (stroops) | CPU instr | Read/write entries |
-|---|---|---|---|---|
-| unguarded | 0 | | | |
-| guarded | 1 | | | |
-| guarded | 4 | | | |
-| guarded | 8 | | | |
+
+Measured 21 Dec on testnet, swap of 10 vUSDC, every row a SUCCESS tx signed by the demo user. "Fee charged" is what the network actually took (stroops; 1 XLM = 10,000,000 stroops), read from the tx result. Resource fee, CPU and footprint come from `simulateTransaction` for the same tx. Bounds 1–2 are the real ones (spend vUSDC, receive vEURC). Bounds 3–8 are wide-open ranges on other allowlisted (token, subject) pairs, so the guard reads and checks them without changing the outcome.
+
+| Target | Call | Bounds | Fee charged (Δ vs unguarded) | Resource fee | CPU instr (Δ) | Entries RO / RW | Read / write bytes | Tx size (B) | Tx |
+|---|---|---|---|---|---|---|---|---|---|
+| Fixture AMM (TEST FIXTURE) | unguarded | 0 | **13,444** | 18,334 | 1,095,023 | 3 / 5 | 248 / 1036 | 1,316 | [`8d365ac4bf89…`](https://stellar.expert/explorer/testnet/tx/8d365ac4bf89bc37d6bf16a0cc077675641e7f9b7160fb44fc9f1235fbe1c108) |
+| Fixture AMM (TEST FIXTURE) | guarded | 1 | **16,638** (+3,194) | 21,629 | 1,822,312 (+66%) | 6 / 5 | 248 / 1036 | 2,372 | [`9a9709948d92…`](https://stellar.expert/explorer/testnet/tx/9a9709948d9279b6974c6c4cf016f045ee035deb3bb5d1f55cf020ea52dec52d) |
+| Fixture AMM (TEST FIXTURE) | guarded | 2 | **17,915** (+4,471) | 22,913 | 2,084,983 (+90%) | 7 / 5 | 248 / 1036 | 2,900 | [`9cee5e23501a…`](https://stellar.expert/explorer/testnet/tx/9cee5e23501ad2ccdff31e7fbc68f47238769c6c5582512cdce066835408cc49) |
+| Fixture AMM (TEST FIXTURE) | guarded | 4 | **22,625** (+9,181) | 27,830 | 2,728,138 (+149%) | 13 / 5 | 516 / 1036 | 4,184 | [`499548dd9b2c…`](https://stellar.expert/explorer/testnet/tx/499548dd9b2c24caf4c9b325e3ad5a8bb7664bd77c22d0488093f2c9e714a4f2) |
+| Fixture AMM (TEST FIXTURE) | guarded | 8 | **27,191** (+13,747) | 32,830 | 3,812,559 (+248%) | 15 / 5 | 516 / 1036 | 6,040 | [`4c7dd5b106d5…`](https://stellar.expert/explorer/testnet/tx/4c7dd5b106d5ce743148a9567590403fd6ca43467a6db7b374b3cdd4c7253a15) |
+| Soroswap router | unguarded | 0 | **16,602** | 21,805 | 2,522,604 | 5 / 5 | 248 / 1208 | 1,576 | [`8d9f672b2ce5…`](https://stellar.expert/explorer/testnet/tx/8d9f672b2ce558418cbf20cbc7189bbeede0e31962dca76ecd3ef5f64caad2ad) |
+| Soroswap router | guarded | 2 | **21,331** (+4,729) | 26,651 | 3,533,743 (+40%) | 9 / 5 | 248 / 1208 | 3,248 | [`8dad9c225b6e…`](https://stellar.expert/explorer/testnet/tx/8dad9c225b6e5fa58e783e06e5d32f43d020469cc973a16ee14e0d78e36fd9aa) |
+| Soroswap router | guarded | 8 | **30,610** (+14,008) | 36,648 | 5,273,483 (+109%) | 17 / 5 | 516 / 1208 | 6,388 | [`9f44178eeeec…`](https://stellar.expert/explorer/testnet/tx/9f44178eeeec9e94083e3f412cf4d3d012f8fe745fd395f2daf3940b767190af) |
+
+**What it means**
+- A realistic guarded swap (2 bounds) costs about **+4,500 to +4,700 stroops (~0.00047 XLM)** more than the same swap unguarded: about +33% on the fixture AMM and +28% on Soroswap.
+- Each extra bound adds roughly 1,500 stroops and 260k–320k CPU instructions. 8 bounds (the maximum) are still far below network limits.
+- The guard never adds read-write entries: it only reads balances. Bounds on classic balances the call doesn't otherwise touch (here the user's vGOLD trustline and XLM account) add disk-read bytes, which is the step at 4 bounds (248 → 516 B).
+
+**Cold vs warm.** The table is the second of two back-to-back runs (`deployments/bench-results.json`). In the first run (`deployments/bench-results-cold.json`), the first tx to touch each contract entry paid one-off rent to extend its TTL: for example, the unguarded fixture swap was charged 525,765 stroops cold vs 13,444 warm. That rent depends on ledger state, not on VIGILIS, so the cold numbers aren't a fair comparison. Run 1 tx hashes are in that file.
+
+Reproduce: `pnpm --dir scripts bench` (simulation only, spends nothing) or `pnpm --dir scripts bench --submit`.

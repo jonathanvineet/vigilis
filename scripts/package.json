@@ -6,7 +6,8 @@
   "scripts": {
     "gate": "tsx gate.ts",
     "vault": "tsx vault.ts",
-    "soroswap": "tsx soroswap.ts"
+    "soroswap": "tsx soroswap.ts",
+    "bench": "tsx bench.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"

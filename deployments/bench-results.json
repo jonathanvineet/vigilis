@@ -1,0 +1,141 @@
+{
+  "ranAt": "2026-12-21T16:30:38.611Z",
+  "guard": "CBXQFTP47EWKFIYVITX5CVAYLQOTR6XX4W6X75YWYTYCR5WXOKO75IC3",
+  "mode": "simulate+submit",
+  "swapIn": "100000000",
+  "units": {
+    "resourceFee": "stroops",
+    "readBytes": "bytes",
+    "writeBytes": "bytes"
+  },
+  "rows": [
+    {
+      "target": "fixture AMM swap (TEST FIXTURE)",
+      "bounds": 0,
+      "resourceFee": 18334,
+      "cpuInstructions": 1095023,
+      "readBytes": 248,
+      "writeBytes": 1036,
+      "readOnlyEntries": 3,
+      "readWriteEntries": 5,
+      "txSizeBytes": 1316,
+      "submitted": {
+        "hash": "8d365ac4bf89bc37d6bf16a0cc077675641e7f9b7160fb44fc9f1235fbe1c108",
+        "status": "SUCCESS",
+        "feeCharged": 13444
+      }
+    },
+    {
+      "target": "fixture AMM swap (TEST FIXTURE)",
+      "bounds": 1,
+      "resourceFee": 21629,
+      "cpuInstructions": 1822312,
+      "readBytes": 248,
+      "writeBytes": 1036,
+      "readOnlyEntries": 6,
+      "readWriteEntries": 5,
+      "txSizeBytes": 2372,
+      "submitted": {
+        "hash": "9a9709948d9279b6974c6c4cf016f045ee035deb3bb5d1f55cf020ea52dec52d",
+        "status": "SUCCESS",
+        "feeCharged": 16638
+      }
+    },
+    {
+      "target": "fixture AMM swap (TEST FIXTURE)",
+      "bounds": 2,
+      "resourceFee": 22913,
+      "cpuInstructions": 2084983,
+      "readBytes": 248,
+      "writeBytes": 1036,
+      "readOnlyEntries": 7,
+      "readWriteEntries": 5,
+      "txSizeBytes": 2900,
+      "submitted": {
+        "hash": "9cee5e23501ad2ccdff31e7fbc68f47238769c6c5582512cdce066835408cc49",
+        "status": "SUCCESS",
+        "feeCharged": 17915
+      }
+    },
+    {
+      "target": "fixture AMM swap (TEST FIXTURE)",
+      "bounds": 4,
+      "resourceFee": 27830,
+      "cpuInstructions": 2728138,
+      "readBytes": 516,
+      "writeBytes": 1036,
+      "readOnlyEntries": 13,
+      "readWriteEntries": 5,
+      "txSizeBytes": 4184,
+      "submitted": {
+        "hash": "499548dd9b2c24caf4c9b325e3ad5a8bb7664bd77c22d0488093f2c9e714a4f2",
+        "status": "SUCCESS",
+        "feeCharged": 22625
+      }
+    },
+    {
+      "target": "fixture AMM swap (TEST FIXTURE)",
+      "bounds": 8,
+      "resourceFee": 32830,
+      "cpuInstructions": 3812559,
+      "readBytes": 516,
+      "writeBytes": 1036,
+      "readOnlyEntries": 15,
+      "readWriteEntries": 5,
+      "txSizeBytes": 6040,
+      "submitted": {
+        "hash": "4c7dd5b106d5ce743148a9567590403fd6ca43467a6db7b374b3cdd4c7253a15",
+        "status": "SUCCESS",
+        "feeCharged": 27191
+      }
+    },
+    {
+      "target": "Soroswap swap_exact_tokens_for_tokens",
+      "bounds": 0,
+      "resourceFee": 21805,
+      "cpuInstructions": 2522604,
+      "readBytes": 248,
+      "writeBytes": 1208,
+      "readOnlyEntries": 5,
+      "readWriteEntries": 5,
+      "txSizeBytes": 1576,
+      "submitted": {
+        "hash": "8d9f672b2ce558418cbf20cbc7189bbeede0e31962dca76ecd3ef5f64caad2ad",
+        "status": "SUCCESS",
+        "feeCharged": 16602
+      }
+    },
+    {
+      "target": "Soroswap swap_exact_tokens_for_tokens",
+      "bounds": 2,
+      "resourceFee": 26651,
+      "cpuInstructions": 3533743,
+      "readBytes": 248,
+      "writeBytes": 1208,
+      "readOnlyEntries": 9,
+      "readWriteEntries": 5,
+      "txSizeBytes": 3248,
+      "submitted": {
+        "hash": "8dad9c225b6e5fa58e783e06e5d32f43d020469cc973a16ee14e0d78e36fd9aa",
+        "status": "SUCCESS",
+        "feeCharged": 21331
+      }
+    },
+    {
+      "target": "Soroswap swap_exact_tokens_for_tokens",
+      "bounds": 8,
+      "resourceFee": 36648,
+      "cpuInstructions": 5273483,
+      "readBytes": 516,
+      "writeBytes": 1208,
+      "readOnlyEntries": 17,
+      "readWriteEntries": 5,
+      "txSizeBytes": 6388,
+      "submitted": {
+        "hash": "9f44178eeeec9e94083e3f412cf4d3d012f8fe745fd395f2daf3940b767190af",
+        "status": "SUCCESS",
+        "feeCharged": 30610
+      }
+    }
+  ]
+}
