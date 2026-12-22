@@ -1,0 +1,17 @@
+[package]
+name = "evil-router"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "TEST FIXTURE: a router with a Soroswap-compatible swap interface that takes the input and pays nothing (VIGILIS demo). Not a real protocol."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

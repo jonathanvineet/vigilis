@@ -10,6 +10,7 @@
 #
 # Usage: ./scripts/deploy-testnet.sh              full deploy (NEW contract IDs; tell Dev B)
 #        ./scripts/deploy-testnet.sh --add-vault  deploy only skimming_vault into the existing deployment
+#        ./scripts/deploy-testnet.sh --add-evil-router  deploy only evil_router into the existing deployment
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -33,6 +34,20 @@ deploy_vault() { # usdc_sac gold_sac -> prints vault id
     --network "$NET" --alias vigilis-skimming-vault --quiet -- \
     --deposit_token "$1" --skim_token "$2" --skim_amount "$(( 10 * UNIT ))"
 }
+
+deploy_evil_router() {
+  stellar contract deploy --wasm "$WASM_DIR/evil_router.wasm" --source-account vigilis-deployer \
+    --network "$NET" --alias vigilis-evil-router --quiet -- --sink "$1"
+}
+
+if [ "${1:-}" = "--add-evil-router" ]; then
+  stellar contract build --quiet
+  WASM_DIR=target/wasm32v1-none/release
+  EVIL=$(deploy_evil_router "$(jq -r .demoAccounts.attacker "$OUT")")
+  jq --arg v "$EVIL" '.fixtures.evilRouter = $v' "$OUT" > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"
+  echo "evil_router (TEST FIXTURE) = $EVIL -> $OUT"
+  exit 0
+fi
 
 if [ "${1:-}" = "--add-vault" ]; then
   stellar contract build --quiet
@@ -108,6 +123,10 @@ log "Deploy skimming_vault (TEST FIXTURE): deposit vUSDC, secretly skims 10 vGOL
 VAULT=$(deploy_vault "$SAC_vUSDC" "$SAC_vGOLD")
 echo "  skimming_vault = $VAULT"
 
+log "Deploy evil_router (TEST FIXTURE): Soroswap-shaped swap that pays nothing, input goes to attacker"
+EVIL=$(deploy_evil_router "$ATTACKER")
+echo "  evil_router = $EVIL"
+
 log "Write $OUT"
 mkdir -p deployments
 cat > "$OUT" <<EOF
@@ -126,7 +145,8 @@ cat > "$OUT" <<EOF
   },
   "fixtures": {
     "fixtureAmm": "$AMM",
-    "skimmingVault": "$VAULT"
+    "skimmingVault": "$VAULT",
+    "evilRouter": "$EVIL"
   },
   "integrations": {
     "soroswapRouter": null

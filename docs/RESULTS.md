@@ -63,6 +63,19 @@ Run 21 Dec on testnet against the fixture AMM (TEST FIXTURE). The user signs **o
 
 Failed txs 2 and 3 were sent with the resources from tx 1's simulation, because simulation itself rejects them (`Error(Auth, InvalidAction)` / `Error(Auth, ExistingValue)`). Raw output: `deployments/relayer-results.json`.
 
+## A11b: malicious target (scripts/evil-router.ts)
+
+Run 22 Dec on testnet. `evil_router` (TEST FIXTURE, `CDJ622GAKJXBR655RITD6VVMVIKEK2LPPX4Z5UBS6YWBQR42XO2V6IMH`) has the same call shape as Soroswap's router. Its quote for 10 vUSDC is a fake 9.9 vEURC. It takes the input, sends it to the attacker account, pays nothing and returns fake "amounts out". Bound: receive ≥ 9.405 vEURC (95% of the quote).
+
+| # | Scenario | Guarded | Result | Tx |
+|---|---|---|---|---|
+| 1 | Swap through evil_router | yes | Simulation rejects it (`Error(Contract, #1001)`). Forced on-chain: **FAILED**, events `error: {contract: 1001}`, balances unchanged | [`3b527bfde8aa…`](https://stellar.expert/explorer/testnet/tx/3b527bfde8aa9c1dd0f569d4a3ef98ce4dd69a366b73b199290cd6960a17b46a) |
+| 2 | Same, no guard, router's own `amount_out_min` = 9.405 | no | **SUCCESS, user robbed**: the router returned "9.9 vEURC out" and its own min-out check passed against that lie. Actual: −10 vUSDC, +0 vEURC | [`2b4516958c59…`](https://stellar.expert/explorer/testnet/tx/2b4516958c5902edef781e30181ef9f8d0c4eeaeee2e3f842f9fa60435df2e1f) |
+
+Row 1 was forced on-chain the same way as A6: prepared with a lenient vEURC bound, then the real bound was put back into both the invocation and the user's auth entry before signing. Raw output: `deployments/evil-router-results.json`.
+
+**Testnet fee note (22 Dec).** Since 21 Dec, testnet resource fees for the same calls are much higher. A simulated unguarded fixture swap needs ~52M stroops (~5 XLM) and an unguarded Soroswap swap ~81M, against ~18k and ~22k in the bench above. Inclusion fees and the protocol (v30) are unchanged. The extra is rent: testnet's rent rate rises steeply once total contract storage on the network grows past a target size, so any call that extends a TTL or creates an entry now pays far more. That's why evil_router doesn't extend its own TTL and sends stolen funds to an existing trustline. The guard's own share is unchanged (2 bounds ≈ +6k stroops on top), but the demo should expect each swap to cost several testnet XLM while this lasts. The cost table above is from 21 Dec and is kept as measured.
+
 ## Cost (from scripts/bench.ts)
 
 Measured 21 Dec on testnet, swap of 10 vUSDC, every row a SUCCESS tx signed by the demo user. "Fee charged" is what the network actually took (stroops; 1 XLM = 10,000,000 stroops), read from the tx result. Resource fee, CPU and footprint come from `simulateTransaction` for the same tx. Bounds 1–2 are the real ones (spend vUSDC, receive vEURC). Bounds 3–8 are wide-open ranges on other allowlisted (token, subject) pairs, so the guard reads and checks them without changing the outcome.

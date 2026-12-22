@@ -1,0 +1,30 @@
+{
+  "ranAt": "2026-12-22T16:48:50.131Z",
+  "guard": "CBXQFTP47EWKFIYVITX5CVAYLQOTR6XX4W6X75YWYTYCR5WXOKO75IC3",
+  "evilRouter": "CDJ622GAKJXBR655RITD6VVMVIKEK2LPPX4Z5UBS6YWBQR42XO2V6IMH",
+  "quote": "99000000",
+  "rows": [
+    {
+      "scenario": "Guarded swap through evil_router",
+      "guarded": true,
+      "expected": "FAILED, balances unchanged",
+      "result": {
+        "hash": "3b527bfde8aa9c1dd0f569d4a3ef98ce4dd69a366b73b199290cd6960a17b46a",
+        "status": "FAILED",
+        "ledger": 6386893
+      },
+      "note": "simulation Error(Contract, #1001); balances unchanged: true"
+    },
+    {
+      "scenario": "Unguarded swap through evil_router (amount_out_min = 95% of quote)",
+      "guarded": false,
+      "expected": "SUCCESS, user loses input",
+      "result": {
+        "hash": "2b4516958c5902edef781e30181ef9f8d0c4eeaeee2e3f842f9fa60435df2e1f",
+        "status": "SUCCESS",
+        "ledger": 6386894
+      },
+      "note": "returned 9.9 vEURC out; actual vUSDC -10, vEURC 0"
+    }
+  ]
+}

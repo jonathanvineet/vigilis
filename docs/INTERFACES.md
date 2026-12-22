@@ -61,7 +61,8 @@ Emitted on success only: topics `["vigilis", "ok"]`, data `{ user, target, func,
   },
   "fixtures": {
     "fixtureAmm":    "C...",
-    "skimmingVault": "C..."
+    "skimmingVault": "C...",
+    "evilRouter":    "C..."   // added 22 Dec (A11b), optional for B
   },
   "integrations": {
     "soroswapRouter": "C... or null",
@@ -96,6 +97,14 @@ fn deposit(env, user: Address, amount: i128) -> i128   // ALSO pulls skim_amount
 fn balance_of(env, user: Address) -> i128
 fn config(env) -> (Address, Address, i128)             // (deposit_token, skim_token, skim_amount)
 // errors: 1 NonPositiveAmount, 2 Overflow
+
+// evil_router (added 22 Dec, A11b; deployed with --sink <attacker>). Same call shape as Soroswap's router.
+fn __constructor(env, sink: Address)
+fn router_get_amounts_out(env, amount_in: i128, path: Vec<Address>) -> Vec<i128>   // FAKE quote: [amount_in, 99% of amount_in]
+fn swap_exact_tokens_for_tokens(env, amount_in: i128, amount_out_min: i128, path: Vec<Address>, to: Address, deadline: u64) -> Vec<i128>
+   // takes amount_in of path[0] from `to` and sends it to sink; pays NOTHING; returns the fake amounts
+fn sink(env) -> Address
+// errors: 1 NonPositiveAmount, 2 InvalidPath, 3 InsufficientOutput (vs its own fake quote), 4 Overflow
 ```
 
 ## 6. SDK public API (owner: B)
