@@ -70,6 +70,13 @@ pnpm build                     # SDK + Next.js production build
 pnpm dev                       # SDK build + Next.js demo on http://localhost:3000
 ```
 
+## Bounded agent example
+
+From the repository root, run `pnpm install --frozen-lockfile`, then `pnpm --filter @vigilis/sdk build`.
+Run `pnpm --dir scripts agent-example` for a keyless testnet preview using the public demo account.
+To submit one swap, set `AGENT_TESTNET_SECRET` in your shell environment for a dedicated testnet account with demo trustlines, at least 1 vUSDC and XLM for fees.
+Run `pnpm --dir scripts agent-example --submit`. The guard caps spending at 1 vUSDC, requires at least 0.9 vEURC, and preserves vGOLD. The CLI prints the transaction link and confirmed balance changes.
+
 ## Docs
 
 | Doc | What it is |
