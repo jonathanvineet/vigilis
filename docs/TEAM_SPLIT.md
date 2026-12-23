@@ -34,17 +34,17 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 
 | ID | Task | Day | Depends | Done when |
 |---|---|---|---|---|
-| B1 | pnpm monorepo, `packages/sdk` + `apps/demo` (Next.js), ESLint/Prettier, Vitest, GitHub Actions running `cargo test` + `pnpm test` | 1 | – | CI green on empty skeleton |
-| B2 | SDK core: builder, amount/decimals conversion, bound encoding to ScVal, assemble + send + poll | 1–3 | INTERFACES v0.1 | Vitest unit tests; works against A's local/testnet deploy |
-| B3 | SDK simulate + **auth-tree parser + auto-bounds + MissingBoundError** | 3–4 | B2, A3 | Test with recorded simulation fixtures (save real RPC JSON into `packages/sdk/test/fixtures/`) |
-| B4 | Error decoder (`1000+i` → bound, codes table, target failure) | 4 | B2 | Unit tests for each code |
-| B5 🟡 implemented; issuer configuration pending | Demo: Varial connect, testnet XLM activation, trustlines and vUSDC/vGOLD claim faucet | 3–4 | A4 | New wallet can get funds in < 1 min |
-| B6 🟡 implemented; live wallet signing pending | Demo: **Signing view** (bounds decoded from the unsigned transaction) + auth tree visual | 5 | B3 | – |
-| B7 🟡 implemented; fixture operator key pending | Demo: Scenario runner — Unguarded vs Guarded side-by-side, attacker console, ledger diff, stellar.expert links | 5–6 | A8, B6 | Read-only lane verified; wallet-signed lane is wired; optional fixture operator action needs `ATTACKER_SECRET` |
-| B8 | Agent example script `scripts/agent-example.ts` (bot trades with hard bounds) | 7 | B2 | Runs from CLI |
-| B9 | Host demo (Vercel) + README quick start verified on a clean machine | 8 | B7 | Live link works in incognito |
-| B10 | Outreach: post in Stellar dev Discord / X asking wallet & dApp devs for feedback; collect 2–3 quotes into MARKET.md | 3–9 | B7 screenshots | Quotes with permission, or honest "no responses" |
-| B11 | Video (3 min) + DoraHacks BUIDL page | 9–10 | B7, A10 | Submitted by 29 Dec 12:00 UTC |
+| B1 ✅ done | pnpm monorepo, `packages/sdk` + `apps/demo` (Next.js), ESLint/Prettier, Vitest, GitHub Actions running `cargo test` + `pnpm test` | 1 | – | [Skeleton CI passed](https://github.com/jonathanvineet/vigilis/actions/runs/50373116685). [Current main CI passed](https://github.com/jonathanvineet/vigilis/actions/runs/51453096897) at `a9c017c`. |
+| B2 ✅ done | SDK core: builder, amount/decimals conversion, bound encoding to ScVal, assemble + send + poll | 1–3 | INTERFACES v0.1 | Unit tests passed and SDK submission and polling confirmed a [testnet transaction](https://stellar.expert/explorer/testnet/tx/e7ad692f69ead2be69a23a318dd233fba1e322dd8af56e54b74ee9b9f6267044). |
+| B3 ✅ done | SDK simulate + **auth-tree parser + auto-bounds + MissingBoundError** | 3–4 | B2, A3 | Test with recorded simulation fixtures (save real RPC JSON into `packages/sdk/test/fixtures/`) |
+| B4 ✅ done | Error decoder (`1000+i` → bound, codes table, target failure) | 4 | B2 | Unit tests for each code |
+| B5 ✅ faucet claim verified | Varial connect, testnet XLM activation, trustlines and vUSDC/vGOLD claim faucet | 3–4 | A4 | [Browser claim](https://stellar.expert/explorer/testnet/tx/4f3054b6841ac4af0dfbf3c7e5aac419cd7495d962c2d75458b11ff3e3a51e9a) paid 1,000 vUSDC and 50 vGOLD. User timed trustline setup at under 30 s. Full browser duration was not recorded. |
+| B6 ✅ done | Signing view with decoded bounds and authorization tree | 5 | B3 | [Wallet-signed guarded swap](https://stellar.expert/explorer/testnet/tx/3304069d3eabdd7ec8ace7dda0092685c95972970e209527a309928756911e1b) succeeded at ledger 6408442. |
+| B7 ✅ side-by-side baseline verified | Demo: guarded and direct invocation, ledger balance differences, Stellar Expert links and fixture console | 5–6 | A8, B6 | Both wallet-signed swaps spent 100 vUSDC. The [guarded swap](https://stellar.expert/explorer/testnet/tx/3304069d3eabdd7ec8ace7dda0092685c95972970e209527a309928756911e1b) received 98.2064059 vEURC and the subsequent [direct swap](https://stellar.expert/explorer/testnet/tx/2a0ac375f0ab35fe68301a2df69ca2bb29ee46d3af043d3807e096f8617e45f9) received 97.8186625 vEURC. Both balance tables showed 50 vGOLD before and after. Optional fixture operator control still awaits live verification under A8. |
+| B8 todo | Agent example script `scripts/agent-example.ts` (bot trades with hard bounds) | 7 | B2 | Runs from CLI |
+| B9 todo | Host demo (Vercel) + README quick start verified on a clean machine | 8 | B7 | Live link works in incognito |
+| B10 todo | Outreach: post in Stellar dev Discord / X asking wallet & dApp devs for feedback; collect 2–3 quotes into MARKET.md | 3–9 | B7 screenshots | Quotes with permission, or honest "no responses" |
+| B11 todo | Video (3 min) + DoraHacks BUIDL page | 9–10 | B7, A10 | Submitted by 29 Dec 12:00 UTC |
 
 ### Shared
 | ID | Task | Owner |
