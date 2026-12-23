@@ -149,7 +149,9 @@ cat > "$OUT" <<EOF
     "evilRouter": "$EVIL"
   },
   "integrations": {
-    "soroswapRouter": null
+    "soroswapRouter": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+    "soroswapFactory": "CDP3HMUH6SMS3S7NPGNDJLULCOXXEPSHY4JKUKMBNQMATHDHWXRRJTBY",
+    "soroswapPairUsdcEurc": null
   },
   "demoAccounts": {
     "user": "$USER_ADDR",
@@ -158,4 +160,6 @@ cat > "$OUT" <<EOF
 }
 EOF
 cat "$OUT"
+echo "Next: pnpm --dir scripts soroswap   (creates the Soroswap pair for the new tokens and fills soroswapPairUsdcEurc)"
+echo "      pnpm --dir scripts ttl --days 60 --send   (keeps every demo entry alive through judging)"
 log "Done"

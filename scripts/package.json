@@ -9,7 +9,8 @@
     "soroswap": "tsx soroswap.ts",
     "bench": "tsx bench.ts",
     "relayer": "tsx relayer.ts",
-    "evil-router": "tsx evil-router.ts"
+    "evil-router": "tsx evil-router.ts",
+    "ttl": "tsx ttl.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"

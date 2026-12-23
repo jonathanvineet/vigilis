@@ -76,6 +76,13 @@ Row 1 was forced on-chain the same way as A6: prepared with a lenient vEURC boun
 
 **Testnet fee note (22 Dec).** Since 21 Dec, testnet resource fees for the same calls are much higher. A simulated unguarded fixture swap needs ~52M stroops (~5 XLM) and an unguarded Soroswap swap ~81M, against ~18k and ~22k in the bench above. Inclusion fees and the protocol (v30) are unchanged. The extra is rent: testnet's rent rate rises steeply once total contract storage on the network grows past a target size, so any call that extends a TTL or creates an entry now pays far more. That's why evil_router doesn't extend its own TTL and sends stolen funds to an existing trustline. The guard's own share is unchanged (2 bounds ≈ +6k stroops on top), but the demo should expect each swap to cost several testnet XLM while this lasts. The cost table above is from 21 Dec and is kept as measured.
 
+## A10: deployment frozen for submission (24 Dec)
+
+Decision: **no redeploy**. The contract IDs in `deployments/testnet.json` (guard `CBXQFTP4…`, deployed 18 Dec) are final, so the demo app, docs and the tx links above all stay valid.
+
+- **Kept alive through judging.** `scripts/ttl.ts` collects every Soroban entry the demo flows touch (25 entries: contract instances and code, guard allowlist, pool and vault balances). On 24 Dec the vEURC and vGOLD token instances had only 4.8 days left, so they would have been archived right around the deadline. All 25 were extended to **60 days** (until about ledger 7,444,588, roughly 22 Feb 2027) in one tx: [`9cfae308030f…`](https://stellar.expert/explorer/testnet/tx/9cfae308030f1504860230b69019a4aaca245646ffcdacd2fbd5ae30f19c21ba), resource fee 11.42 XLM. Check with `pnpm --dir scripts ttl`.
+- **Every tx link verified.** All 24 tx hashes linked from this file exist on testnet (checked via Horizon). The 6 marked FAILED are on-chain failures and the other 18 succeeded, as written.
+
 ## Cost (from scripts/bench.ts)
 
 Measured 21 Dec on testnet, swap of 10 vUSDC, every row a SUCCESS tx signed by the demo user. "Fee charged" is what the network actually took (stroops; 1 XLM = 10,000,000 stroops), read from the tx result. Resource fee, CPU and footprint come from `simulateTransaction` for the same tx. Bounds 1–2 are the real ones (spend vUSDC, receive vEURC). Bounds 3–8 are wide-open ranges on other allowlisted (token, subject) pairs, so the guard reads and checks them without changing the outcome.

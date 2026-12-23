@@ -27,7 +27,7 @@ Status values: `todo` / `doing` / `done` / `cut`. Update in-place via PR.
 | A7 ✅ done 19 Dec | **Soroswap testnet spike:** find router ID + pairs, try guarded `swap_exact_tokens_for_tokens` | 4–5 | A4 | Either tx hash of guarded Soroswap swap, or written explanation why not + fallback |
 | A8 ↪ covered by B's `/api/attack` (fixture AMM); no separate script | `attacker.ts` (front-run on fixture AMM; toggle) callable from demo API route | 5 | A4 | B's attacker console button works |
 | A9 ✅ done 21 Dec | `bench.ts`: resource fee / CPU instr / footprint for unguarded vs guarded, 1..8 bounds | 6–7 | A4 | Table in RESULTS.md with raw outputs |
-| A10 | Final redeploy, freeze IDs, fill RESULTS.md hashes | 10 | all | Submission links verified |
+| A10 ✅ done 24 Dec (no redeploy; TTLs extended) | Final redeploy, freeze IDs, fill RESULTS.md hashes | 10 | all | Submission links verified |
 | A11 (stretch) ✅ relayer 21 Dec, evil_router 22 Dec | `evil_router` fixture; relayer/fee-bump path with `signAuthEntry` | 8+ | – | – |
 
 ### Dev B: Product
