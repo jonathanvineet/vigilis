@@ -58,17 +58,25 @@ docs/                     Planning, architecture, interfaces, threat model, hand
 
 Homebrew's `rustup` doesn't put `cargo` on your PATH. Run `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"` in your shell profile.
 
-## Quick start (target state; each command is checked off in docs/PLAN.md once it works)
+## Watch the demo
+
+[Three-minute captioned walkthrough](https://vigilis-demo.vercel.app/vigilis-demo.webm) covering the signing review, measured testnet outcomes, Soroswap integration and CLI agent. Transaction receipts are in [RESULTS.md](docs/RESULTS.md).
+
+## Run the testnet demo locally
+
+Try the [hosted testnet demo](https://vigilis-demo.vercel.app/#compare) for a wallet-free guarded review. Connect Varial on Stellar Testnet to claim demo tokens from the [hosted faucet](https://vigilis-demo.vercel.app/faucet) and sign a swap.
+
+Use Node 22 and pnpm 10.13.1. From the repository root:
 
 ```bash
-cp .env.example .env            # STELLAR_RPC_URL, STELLAR_NETWORK_PASSPHRASE, deployer identity name
-cargo test                      # contract unit + adversarial tests
-./scripts/deploy-testnet.sh     # builds wasm, deploys guard + fixtures, writes deployments/testnet.json
-pnpm install                   # install the JavaScript workspace
-pnpm test                      # SDK unit tests
-pnpm build                     # SDK + Next.js production build
-pnpm dev                       # SDK build + Next.js demo on http://localhost:3000
+pnpm install --frozen-lockfile
+pnpm build
+pnpm --filter demo start
 ```
+
+Open [the local demo](http://localhost:3000/#compare) and choose **Prepare guarded review** to preview a swap using the public testnet account. To sign a transaction, connect Varial on Stellar Testnet. To develop with hot reload, run `pnpm dev` instead of the production start command.
+
+The demo uses the contracts in `deployments/testnet.json`. To enable local faucet claims, set `FAUCET_ISSUER_SECRET` in `apps/demo/.env.local` to the configured testnet issuer key. For Vercel, select `apps/demo` as the project root, include workspace files outside the root, and configure the faucet key as a sensitive server-side environment variable. The fixture operator is disabled on Vercel.
 
 ## Bounded agent example
 

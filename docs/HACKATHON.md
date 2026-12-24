@@ -45,5 +45,10 @@ Sources: DoraHacks page (https://dorahacks.io/hackathon/stellar-hacks-full-orbit
 **Description:**
 > Wallets show a simulated preview, but the chain can change before your transaction lands, and the safety parameters are picked by the dApp, not by you. VIGILIS wraps any Soroban call in bounds that you sign: "spend ≤ 100 USDC, receive ≥ 95 EURC, lose nothing else." It re-reads real token balances after the call inside the same transaction. If any bound is broken, everything reverts. The SDK derives the required bounds from the simulated authorization tree automatically, so a hostile frontend can't hide a second drain.
 
-**Links:** repo · hosted demo · video · `deployments/testnet.json` · RESULTS.md
+**Submission links**
+
+- [Hosted demo](https://vigilis-demo.vercel.app/#compare) and [three-minute captioned video](https://vigilis-demo.vercel.app/vigilis-demo.webm)
+- [Guarded fixture revert](https://stellar.expert/explorer/testnet/tx/6a38e663f02443da295f874aa54e2885f540972500419f3736a689d73a0f573b) and [unguarded fixture outcome](https://stellar.expert/explorer/testnet/tx/35ef894a78f53aefc3e324cb74d0de9ea060b1c45ec8dc97ffb26063202ca5c2)
+- [Guarded Soroswap invocation](https://stellar.expert/explorer/testnet/tx/a76297a39bb1eb8e14b43225e5c5bdf19f486f3c16d4ea0554c3bedaeb7a1489)
+- [Repository](https://github.com/jonathanvineet/vigilis), [contract IDs](../deployments/testnet.json) and [results](RESULTS.md). Repository visibility remains private by team choice. Confirm public-repo eligibility and access before filing.
 **Tech:** Rust, soroban-sdk, Stellar CLI, Stellar RPC, SACs, TypeScript, @stellar/stellar-sdk, Varial, Next.js

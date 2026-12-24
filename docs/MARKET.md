@@ -32,6 +32,10 @@ Open-source contract + SDK. Revenue options: paid integration support, audited d
 - Questions: do you already enforce equivalent bounds? Incidents seen? Acceptable added fee? Who owns the decision?
 
 ## Feedback log
+
+**Outreach copy:** We built VIGILIS for Stellar wallets. You can sign a maximum spend, minimum receive and a balance to preserve, then see the outcome on testnet. Try the [demo](https://vigilis-demo.vercel.app/#compare) or watch the [three-minute walkthrough](https://vigilis-demo.vercel.app/vigilis-demo.webm). Which limit would you expose in your wallet, and what would block integration? May we quote your response in our hackathon submission?
+
+Publication and replies are pending. Record the post URL, date, respondent's role and permission before adding a quote.
 | Date | Who (role, with permission) | Quote / summary |
 |---|---|---|
 | | | |

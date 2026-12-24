@@ -21,7 +21,7 @@ let active: { hash: string; action: string } | null = null;
 
 function status() {
   return {
-    available: Boolean(process.env.ATTACKER_SECRET),
+    available: !process.env.VERCEL && Boolean(process.env.ATTACKER_SECRET),
     scenario: "fixture" as const,
     fixedMoveAmount: "10000 vUSDC",
     active,
@@ -40,7 +40,7 @@ function unavailable() {
 
 async function sendFixtureAction(action: "move-price" | "unwind") {
   const secret = process.env.ATTACKER_SECRET;
-  if (!secret) return unavailable();
+  if (process.env.VERCEL || !secret) return unavailable();
   const keypair = Keypair.fromSecret(secret);
   if (keypair.publicKey() !== deployments.demoAccounts.attacker)
     throw new Error(
