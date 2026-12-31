@@ -1,41 +1,46 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Tokens: a museum gallery at night                                   */
+/* Tokens                                                              */
 /* ------------------------------------------------------------------ */
 
 @theme {
-  --color-ink: #0b0b0a;
-  --color-surface: #141412;
-  --color-surface-2: #1b1a17;
-  --color-marble: #e9e4da;
-  --color-muted: #9b958a;
-  --color-faint: #6c675e;
-  --color-bronze: #c8a96a;
-  --color-revert: #d2553f;
-  --color-ok: #7fae7a;
-  --color-line: rgba(233, 228, 218, 0.12);
-  --color-line-strong: rgba(233, 228, 218, 0.24);
+  --color-ink: #0a0806;
+  --color-surface: #15110d;
+  --color-surface-2: #1f1913;
+  --color-marble: #eee5d7;
+  --color-muted: #a09482;
+  --color-faint: #6a6054;
+  --color-bronze: #c9a265;
+  --color-gold-hi: #e9cf98;
+  --color-revert: #e5573c;
+  --color-ok: #a3c38b;
+  --color-line: rgba(238, 229, 215, 0.1);
+  --color-line-strong: rgba(238, 229, 215, 0.22);
 
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-condensed: var(--font-oswald), "Oswald", Impact, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 :root {
   color-scheme: dark;
-  --ink: #0b0b0a;
-  --surface: #141412;
-  --surface-2: #1b1a17;
-  --marble: #e9e4da;
-  --muted: #9b958a;
-  --faint: #6c675e;
-  --bronze: #c8a96a;
-  --revert: #d2553f;
-  --ok: #7fae7a;
-  --line: rgba(233, 228, 218, 0.12);
-  --line-strong: rgba(233, 228, 218, 0.24);
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ink: #0a0806;
+  --surface: #15110d;
+  --marble: #eee5d7;
+  --muted: #a09482;
+  --faint: #6a6054;
+  --bronze: #c9a265;
+  --gold-hi: #e9cf98;
+  --revert: #e5573c;
+  --ok: #a3c38b;
+  --line: rgba(238, 229, 215, 0.1);
+  --line-strong: rgba(238, 229, 215, 0.22);
+  --gold: linear-gradient(135deg, #f6e2b4 0%, #d4ad6c 50%, #a57b42 100%);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --r-panel: 28px;
+  --r-field: 14px;
 }
 
 *,
@@ -55,7 +60,7 @@ body {
   color: var(--marble);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -86,21 +91,21 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 1px solid var(--bronze);
-  outline-offset: 4px;
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 code,
 pre,
 kbd,
-samp,
-.mono {
+samp {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 [id] {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: 7rem;
 }
 
 /* Lenis */
@@ -119,129 +124,247 @@ html.lenis body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Shared editorial primitives                                         */
+/* Type                                                                */
 /* ------------------------------------------------------------------ */
 
+/* Serif capitals, set like an inscription. */
+.mega {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+/* Serif in sentence case for longer headlines. */
+.display,
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* The wordmark behind the statue: tall condensed caps, lit from above. */
+.carved {
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.8;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(238, 229, 215, 0.34) 0%, rgba(238, 229, 215, 0.1) 55%, rgba(238, 229, 215, 0) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Gold text. */
+.gilt {
+  color: transparent;
+  background: var(--gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Wide, light sans for chapter titles. */
+.spaced {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+}
+
+.eyebrow,
 .placard {
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.display {
+/* Numerals: serif, lining, even widths. */
+.num {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 0.92;
-}
-
-.hairline {
-  border-color: var(--line);
-}
-
-.num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 .mask-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }
 .mask-line > span {
   display: block;
   will-change: transform;
 }
 
-.link-quiet {
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 320ms var(--ease-out), color 200ms;
-}
-.link-quiet:hover {
-  background-size: 100% 1px;
-}
+/* ------------------------------------------------------------------ */
+/* Controls                                                            */
+/* ------------------------------------------------------------------ */
 
-/* Buttons: one solid (bronze), one outline. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6em;
-  min-height: 44px;
-  padding: 0 1.25rem;
+  gap: 0.7em;
+  min-height: 48px;
+  padding: 0 1.8rem;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
   text-decoration: none;
+  border-radius: 999px;
   border: 1px solid transparent;
-  border-radius: 2px;
   transition:
-    background-color 200ms var(--ease-out),
-    color 200ms,
-    border-color 200ms,
-    transform 120ms;
+    background-color 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
 }
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(0) scale(0.98);
 }
 .btn-solid {
-  background: var(--bronze);
-  color: var(--ink);
+  background: var(--gold);
+  color: #1a120a;
+  box-shadow: 0 10px 30px -12px rgba(201, 162, 101, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .btn-solid:hover:not(:disabled) {
-  background: #d8bc80;
+  box-shadow: 0 16px 40px -12px rgba(233, 207, 152, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .btn-line {
-  border-color: var(--line-strong);
+  border-color: rgba(201, 162, 101, 0.45);
   color: var(--marble);
-  background: transparent;
+  background: rgba(10, 8, 6, 0.35);
 }
 .btn-line:hover:not(:disabled) {
-  border-color: var(--marble);
+  border-color: var(--gold-hi);
+  color: var(--gold-hi);
+}
+.btn .arrow {
+  transition: transform 300ms var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translate(2px, -2px);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
-  padding: 0.2em 0.55em;
-  font-family: var(--font-mono);
+  padding: 0.32em 0.85em;
+  font-family: var(--font-sans);
   font-size: 11px;
-  letter-spacing: 0.04em;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid var(--line);
   white-space: nowrap;
 }
 .chip-ok {
   color: var(--ok);
-  border-color: rgba(127, 174, 122, 0.4);
+  border-color: rgba(163, 195, 139, 0.3);
 }
 .chip-bad {
   color: var(--revert);
-  border-color: rgba(210, 85, 63, 0.45);
+  border-color: rgba(229, 87, 60, 0.35);
 }
 .chip-fixture {
   color: var(--bronze);
-  border-color: rgba(200, 169, 106, 0.4);
+  border-color: rgba(201, 162, 101, 0.35);
 }
 
-/* Proof ticker */
-.ticker {
-  display: flex;
-  width: max-content;
-  gap: 3rem;
-  white-space: nowrap;
-  will-change: transform;
+.link-draw {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 420ms var(--ease-out), color 200ms;
+}
+.link-draw:hover {
+  background-size: 100% 1px;
+}
+
+/* A framed panel: dark bronze glass with a gilt hairline. */
+.surface {
+  position: relative;
+  background: linear-gradient(160deg, rgba(38, 30, 22, 0.92), rgba(16, 12, 9, 0.96));
+  border-radius: var(--r-panel);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgba(233, 207, 152, 0.5), rgba(201, 162, 101, 0.08) 40%, rgba(201, 162, 101, 0.04) 70%, rgba(233, 207, 152, 0.3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Halo ring behind the statue. */
+.halo {
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 45%, rgba(214, 170, 104, 0.3) 0%, rgba(150, 105, 55, 0.14) 38%, rgba(10, 8, 6, 0) 68%);
+}
+.halo::before,
+.halo::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.halo::before {
+  inset: 0;
+  padding: 1.5px;
+  background: conic-gradient(from 200deg, rgba(240, 217, 166, 0.9), rgba(201, 162, 101, 0.15) 25%, rgba(201, 162, 101, 0.05) 50%, rgba(240, 217, 166, 0.6) 75%, rgba(240, 217, 166, 0.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.halo::after {
+  inset: -7%;
+  border: 1px solid rgba(201, 162, 101, 0.12);
+}
+
+/* Sparks of light drifting in the dark. */
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: #f6e3b8;
+  box-shadow: 0 0 10px 2px rgba(246, 227, 184, 0.55);
+  animation: spark 5s ease-in-out infinite;
+}
+@keyframes spark {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-10px);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -289,7 +412,7 @@ html.lenis body {
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  border-radius: 2px;
+  border-radius: 999px;
   border: 1px solid transparent;
   transition:
     background-color 200ms var(--ease-out),
@@ -335,8 +458,8 @@ html.lenis body {
 .notice {
   margin: 1rem 0 0;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--line);
-  border-left-width: 2px;
+  border: 1px solid transparent;
+  border-radius: var(--r-field);
   background: var(--surface);
   font-size: 14px;
   line-height: 1.5;
@@ -356,20 +479,20 @@ html.lenis body {
   text-underline-offset: 3px;
 }
 .notice.error {
-  border-left-color: var(--revert);
+  background: rgba(210, 85, 63, 0.09);
   color: #ecc0b6;
 }
 .notice.error strong {
   color: var(--revert);
 }
 .notice.success {
-  border-left-color: var(--ok);
+  background: rgba(127, 174, 122, 0.09);
 }
 .notice.success strong {
   color: var(--ok);
 }
 .notice.warning {
-  border-left-color: var(--bronze);
+  background: rgba(200, 169, 106, 0.08);
   color: var(--marble);
 }
 
@@ -378,9 +501,9 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  padding: 0.3em 0.7em;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  padding: 0.4em 0.85em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -401,6 +524,10 @@ html.lenis body {
 .account-panel,
 .wallet-panel {
   display: block;
+  background: var(--surface);
+  border: 1px solid rgba(233, 228, 218, 0.06);
+  border-radius: var(--r-panel);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 .panel-heading {
   display: flex;
@@ -412,10 +539,11 @@ html.lenis body {
 }
 .panel-heading h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.1;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .panel-heading p {
   margin: 0.35rem 0 0;
@@ -435,8 +563,9 @@ html.lenis body {
   place-items: center;
   width: 40px;
   height: 40px;
+  border-radius: 50%;
   border: 1px solid var(--line-strong);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 20px;
   color: var(--bronze);
 }
@@ -551,8 +680,9 @@ html.lenis body {
   place-items: center;
   width: 22px;
   height: 22px;
+  border-radius: 50%;
   border: 1px solid var(--line-strong);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--bronze);
 }
@@ -596,8 +726,8 @@ html.lenis body {
   min-height: 44px;
   padding: 0 0.85rem;
   background: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-field);
   color: var(--marble);
   font-family: var(--font-mono);
   font-size: 15px;
@@ -656,9 +786,10 @@ html.lenis body {
 .review-heading h3,
 .auth-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.4rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
 }
 .auth-title {
   margin-top: 2rem;
@@ -760,7 +891,7 @@ html.lenis body {
   padding: 0.85rem;
   background: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r-field);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -829,8 +960,9 @@ html.lenis body {
   gap: 1rem 2rem;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
-  border: 1px dashed rgba(200, 169, 106, 0.35);
-  background: var(--surface);
+  border: 1px solid rgba(200, 169, 106, 0.18);
+  border-radius: var(--r-panel);
+  background: rgba(200, 169, 106, 0.04);
 }
 .compare-operator h3 {
   margin: 0;
@@ -861,12 +993,12 @@ html.lenis body {
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  gap: 1rem;
 }
 .compare-lane {
   background: var(--ink);
+  border: 1px solid rgba(233, 228, 218, 0.06);
+  border-radius: var(--r-panel);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -874,10 +1006,7 @@ html.lenis body {
   min-width: 0;
 }
 .compare-lane.guarded {
-  box-shadow: inset 0 2px 0 var(--bronze);
-}
-.compare-lane.unguarded {
-  box-shadow: inset 0 2px 0 var(--line-strong);
+  border-color: rgba(200, 169, 106, 0.28);
 }
 .compare-lane-heading {
   display: flex;
@@ -893,22 +1022,24 @@ html.lenis body {
 }
 .compare-lane h3 {
   margin: 0.25rem 0 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.6rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: 1.3rem;
   line-height: 1.1;
 }
 .compare-lane-marker {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
-  border: 1px solid var(--line-strong);
-  padding: 0.2em 0.5em;
+  background: rgba(233, 228, 218, 0.07);
+  border-radius: 999px;
+  padding: 0.3em 0.75em;
   white-space: nowrap;
 }
 .compare-lane.guarded .compare-lane-marker {
   color: var(--bronze);
-  border-color: rgba(200, 169, 106, 0.45);
+  background: rgba(200, 169, 106, 0.12);
 }
 .compare-lane > .muted {
   margin: 0;
@@ -967,8 +1098,8 @@ html.lenis body {
   flex-direction: column;
   gap: 0.45rem;
   padding: 1rem;
-  border: 1px solid var(--line);
-  border-left-width: 2px;
+  border-radius: var(--r-field);
+  background: var(--ink);
   font-size: 14px;
   min-width: 0;
 }
@@ -978,13 +1109,13 @@ html.lenis body {
   font-size: 12px;
 }
 .compare-result-good {
-  border-left-color: var(--ok);
+  box-shadow: inset 0 0 0 1px rgba(127, 174, 122, 0.3);
 }
 .compare-result-good > strong {
   color: var(--ok);
 }
 .compare-result-bad {
-  border-left-color: var(--revert);
+  box-shadow: inset 0 0 0 1px rgba(210, 85, 63, 0.35);
 }
 .compare-result-bad > strong {
   color: var(--revert);
@@ -1059,4 +1190,31 @@ html.lenis body {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Film grain over the whole page (static under reduced motion). */
+.grain {
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}
+
+/* Type over the statue: a soft dark halo so it always reads. */
+.lift {
+  text-shadow: 0 2px 30px rgba(10, 8, 6, 0.9), 0 0 2px rgba(10, 8, 6, 0.6);
 }

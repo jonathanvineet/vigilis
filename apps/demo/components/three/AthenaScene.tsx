@@ -27,11 +27,22 @@ type Key = {
   ringR: number;
 };
 
-/** 0 = front 3/4 full figure · 0.5 = profile · 1 = close-up on the helmet. */
+/**
+ * Scroll path: the statue turns a full revolution on her plinth while the camera
+ * travels in, so the visitor walks around her as they read. Lights stay with the
+ * camera side, so every face of the scan is lit like an exhibit.
+ * 0 = front 3/4 full figure · 0.5 = profile, chest up · 0.88 = helmet close-up ·
+ * 1 = back to the full figure, front, for the closing call to action.
+ */
+const TAU = Math.PI * 2;
 const KEYS: Key[] = [
   { at: 0, camAz: -0.5, camR: 5.4, camY: 1.35, target: [0, 1.0, 0], statueRot: 0.35, ringY: 1.0, ringR: 0.66 },
-  { at: 0.5, camAz: -0.42, camR: 3.3, camY: 1.55, target: [0, 1.3, 0.03], statueRot: 1.15, ringY: 1.3, ringR: 0.62 },
-  { at: 1, camAz: -0.12, camR: 1.25, camY: 1.93, target: [0, 1.82, 0.04], statueRot: 0.62, ringY: 1.63, ringR: 0.32 },
+  { at: 0.16, camAz: -0.36, camR: 4.6, camY: 1.4, target: [0, 1.05, 0], statueRot: 1.35, ringY: 1.05, ringR: 0.66 },
+  { at: 0.32, camAz: -0.28, camR: 3.9, camY: 1.5, target: [0, 1.15, 0], statueRot: 2.45, ringY: 1.12, ringR: 0.64 },
+  { at: 0.5, camAz: -0.42, camR: 3.3, camY: 1.55, target: [0, 1.3, 0.03], statueRot: 3.7, ringY: 1.3, ringR: 0.62 },
+  { at: 0.66, camAz: -0.3, camR: 2.5, camY: 1.7, target: [0, 1.5, 0.03], statueRot: 4.9, ringY: 1.45, ringR: 0.5 },
+  { at: 0.84, camAz: -0.12, camR: 1.3, camY: 1.93, target: [0, 1.82, 0.04], statueRot: TAU + 0.55, ringY: 1.63, ringR: 0.32 },
+  { at: 1, camAz: -0.45, camR: 5.0, camY: 1.35, target: [0, 1.0, 0], statueRot: TAU + 0.35, ringY: 1.0, ringR: 0.66 },
 ];
 
 const smooth = (t: number) => t * t * (3 - 2 * t);

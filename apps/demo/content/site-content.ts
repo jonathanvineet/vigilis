@@ -370,7 +370,7 @@ export const nav = {
 /* Front page beats, in scroll order                                   */
 /* ------------------------------------------------------------------ */
 
-export const hero: Beat & { ctas: Link[]; etymology: string } = {
+export const hero: Beat & { ctas: Link[] } = {
   id: "hero",
   kicker: "Soroban guard · Stellar Testnet",
   headline: "Your limits, enforced by the chain.",
@@ -383,7 +383,6 @@ export const hero: Beat & { ctas: Link[]; etymology: string } = {
     { label: "Open the live demo", href: "/demo" },
     { label: "Read the code", href: links.repo, external: true },
   ],
-  etymology: "Vigilis (Latin): watchful. The one who keeps watch while you sign.",
   scene: {
     state: "idle",
     progress: [0, 0.1],

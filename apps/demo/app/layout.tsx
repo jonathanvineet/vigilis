@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif } from "next/font/google";
+import { Cormorant_Garamond, Geist_Mono, Jost, Oswald } from "next/font/google";
 import "./globals.css";
 
-const serif = Instrument_Serif({
+/* Serif for headlines, geometric sans for reading, condensed caps for the
+   wordmark behind the statue, mono for hashes and contract IDs. */
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-cormorant",
   display: "swap",
 });
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-sans",
-  display: "swap",
-});
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+const sans = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
+const condensed = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "VIGILIS: your limits, enforced by the chain",
@@ -32,10 +25,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${condensed.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

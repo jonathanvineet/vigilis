@@ -305,7 +305,7 @@ function StepBlock({
         </p>
         <h2
           id={`step-${step.n}-title`}
-          className="display mt-4 text-[clamp(2.2rem,3.6vw,3.25rem)]"
+          className="headline mt-4 text-[clamp(1.9rem,2.8vw,2.6rem)]"
         >
           {step.title}
         </h2>
@@ -539,7 +539,7 @@ export default function DemoApp() {
               session={session}
             />
           ) : (
-            <div className="border border-dashed border-line-strong p-6">
+            <div className="rounded-[22px] border border-line bg-surface p-6 sm:p-8">
               <p className="placard">Locked</p>
               <p className="mt-3 text-[15px] text-marble">
                 Connect Varial on Stellar Testnet first.
