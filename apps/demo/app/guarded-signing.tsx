@@ -148,7 +148,7 @@ export default function GuardedSigning({
             disabled={busy !== null}
             onClick={onTogglePreview}
           >
-            {readOnly ? "Use my wallet" : "Demo preview"}
+            {readOnly ? "Use my wallet" : "Preview with the demo account"}
           </button>
         )}
       </div>

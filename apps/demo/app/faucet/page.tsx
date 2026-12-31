@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function FaucetPage() {
-  redirect("/#faucet");
+  redirect("/demo#faucet");
 }

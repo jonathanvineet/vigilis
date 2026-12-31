@@ -236,17 +236,19 @@ function AttackConsole({ onHash }: { onHash: (hash: string | null) => void }) {
   return (
     <div className="compare-operator">
       <div>
-        <h3>Fixture operator</h3>
+        <h3>Fixture operator (TEST FIXTURE)</h3>
         <p>
           Manual testnet-only price move for the deployed AMM fixture. It never
-          targets Soroswap or arbitrary contracts.
+          targets Soroswap or arbitrary contracts. It only runs on a local
+          server with an operator key; on the hosted demo it is off, so use the{" "}
+          <a href="#receipts">recorded receipts</a> instead.
         </p>
       </div>
       <div className="operator-status">
         <span className={status?.available ? "asset-ready" : "warning-text"}>
           {status?.available
             ? "Operator key configured"
-            : "Operator key not configured"}
+            : "Operator off on this server. Use the recorded receipts."}
         </span>
         <span className="muted">
           Fixed action: sell 10,000 vUSDC into the fixture
@@ -377,14 +379,14 @@ export default function ScenarioComparison({
     >
       <div className="panel-heading">
         <div>
-          <h2 id="compare-title">Guarded vs unguarded</h2>
+          <h2 id="compare-title">Same swap, with and without the guard</h2>
           <p>
             Prepare the same testnet action twice, then compare the ledger—not
             just a simulation quote.
           </p>
         </div>
         <span className="connection-pill">
-          <span className="status-dot" /> B7 lab
+          <span className="status-dot" /> Testnet
         </span>
       </div>
       {readOnly && (
@@ -442,7 +444,7 @@ export default function ScenarioComparison({
             checked={draft.compromised !== false}
             onChange={(event) => update({ compromised: !event.target.checked })}
           />{" "}
-          Remove the pool minimum (demo baseline)
+          Set the pool minimum to zero (as a compromised dApp would)
         </label>
       </div>
       <p className="compare-context">
@@ -486,7 +488,9 @@ export default function ScenarioComparison({
               >
                 {busy === `prepare-${lane}`
                   ? "Simulating…"
-                  : `Prepare ${lane} review`}
+                  : lane === "guarded"
+                    ? "Prepare guarded swap"
+                    : "Prepare direct swap"}
               </button>
               {review?.unsignedXdr && !readOnly && (
                 <button
